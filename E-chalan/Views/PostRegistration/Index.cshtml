@@ -1,0 +1,57 @@
+﻿@model IEnumerable<E_chalan.Models.tbl_post_registration>
+
+@{
+    ViewData["Title"] = "Post Registration List";
+    int serialNo = 1;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary">Post Registration List</h2>
+        <a class="btn btn-success" asp-action="Create">
+            <i class="bi bi-plus-circle"></i> Add New
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover shadow-sm bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>S.No</th>
+                <th>Post Name</th>
+                <th>Latitude</th>
+                <th>Address</th>
+                <th>Mobile No.</th>
+                <th>Email Id</th>
+                <th>Police Station</th>
+                <th>Active</th>
+             
+                <th style="width: 160px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@serialNo</td>
+                    <td>@item.post_name</td>
+                    <td>@item.latitude</td>
+                    <td>@item.longitude</td>
+                    <td>@item.address</td>
+                    <td>@item.mobile_no</td>
+                    <td>@item.email_id</td>
+                    <td>@item.TblPoliceStationRegistration?.StationName</td>
+
+                    <td>@item.is_active</td>
+                    <td>
+                        <div class="btn-group">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.post_id">Edit</a>
+                            <a class="btn btn-sm btn-outline-info" asp-action="Details" asp-route-id="@item.post_id">Details</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.post_id">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                serialNo++;
+            }
+        </tbody>
+    </table>
+</div>

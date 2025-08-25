@@ -1,0 +1,52 @@
+﻿@model IEnumerable<E_chalan.Models.TblUserMaster>
+
+@{
+    ViewData["Title"] = "User List";
+   
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary">User List</h2>
+        <a class="btn btn-success" asp-action="Create">
+            <i class="bi bi-plus-circle"></i> Add New
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover shadow-sm bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.First().Username)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Name)</th>
+                <th>@Html.DisplayNameFor(model => model.First().MobileNo)</th>
+                <th>@Html.DisplayNameFor(model => model.First().EmailId)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Address)</th>
+                <th>@Html.DisplayNameFor(model => model.First().IsActive)</th>
+                <th style="width:160px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Username</td>
+                    <td>@item.Name</td>
+                    <td>@item.MobileNo</td>
+                    <td>@item.EmailId</td>
+                    <td>@item.Address</td>
+                    <td>@item.IsActive</td>
+                    <td>
+                        <div class="btn-group">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.UserId">Edit</a>
+                            <a class="btn btn-sm btn-outline-info" asp-action="Details" asp-route-id="@item.UserId">Details</a>
+                            <a asp-action="GenerateIdCard" asp-route-id="@item.UserId" class="btn btn-sm btn-primary">
+                                 ID Card
+                            </a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.UserId">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

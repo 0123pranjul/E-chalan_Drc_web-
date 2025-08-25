@@ -1,0 +1,109 @@
+﻿@model IEnumerable<E_chalan.Models.tbl_device_information>
+@{
+    ViewData["Title"] = "Device Management";
+  //  Layout = null;
+}
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h3>Device Management</h3>
+       
+    </div>
+
+    <div class="card-body">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Device Name</th>
+                    <th>Device ID</th>
+                    <th>Device No.</th>
+                    <th>Model No.</th>
+                    <th>Company Name</th>
+                    <th>Version No.</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    int i = 1;
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.device_name</td>
+                            <td>@item.device_id</td>
+                            <td>@item.device_imei_1</td>
+                            <td>@item.model_no</td>
+                            <td>@item.company_name</td>
+                            <td>@item.version_no</td>
+                            <td>@item.created_date</td>
+                            <td>
+                                <div class="btn-group">
+                                    <a asp-action="Edit" asp-route-id="@item.srno">Edit</a> |
+                                    <a asp-action="Details" asp-route-id="@item.srno">Details</a> |
+                                    <a asp-action="Delete" asp-route-id="@item.srno">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="9" class="text-center">No Records Found</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="UpdateDevice" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Device</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="srno" id="editSrno" />
+                    <div class="form-group">
+                        <label>Device ID</label>
+                        <input type="text" class="form-control" id="editDeviceId" name="device_id" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>Device No.</label>
+                        <input type="text" class="form-control" name="device_imei_1" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function editDevice(srno, deviceId) {
+            $('#editSrno').val(srno);
+            $('#editDeviceId').val(deviceId);
+            $('#editModal').modal('show');
+        }
+    </script>
+}
+

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<E_chalan.Models.TblVehicleChallanList>
+@{
+    int serialNo = 1;
+}
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>S.No</th>
+            <th>@Html.DisplayNameFor(model => model.ViolatorName)</th>
+            <th>@Html.DisplayNameFor(model => model.DlNo)</th>
+            <th>@Html.DisplayNameFor(model => model.RcNo)</th>
+            <th>@Html.DisplayNameFor(model => model.VehicleNo)</th>
+            <th>@Html.DisplayNameFor(model => model.MobileNo)</th>
+            <th>@Html.DisplayNameFor(model => model.Amount)</th>
+            <th>@Html.DisplayNameFor(model => model.finalamount)</th>
+            <th>@Html.DisplayNameFor(model => model.InvoiceType)</th>
+            <th>@Html.DisplayNameFor(model => model.PaymentStatus)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@serialNo</td>
+                <td>@Html.DisplayFor(modelItem => item.ViolatorName)</td>
+                <td>@Html.DisplayFor(modelItem => item.DlNo)</td>
+                <td>@Html.DisplayFor(modelItem => item.RcNo)</td>
+                <td>@Html.DisplayFor(modelItem => item.VehicleNo)</td>
+                <td>@Html.DisplayFor(modelItem => item.MobileNo)</td>
+                <td>@Html.DisplayFor(modelItem => item.Amount)</td>
+                <td>@Html.DisplayFor(modelItem => item.finalamount)</td>
+                <td>@Html.DisplayFor(modelItem => item.InvoiceType)</td>
+                <td>@Html.DisplayFor(modelItem => item.PaymentStatus)</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-controller="ExpendPaymentsDGRAD" asp-action="DgradPayment" asp-route-ChallanNo="@item.ChallanNo">Payment</a>
+
+                </td>
+            </tr>
+            serialNo++;
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+  
+}
+

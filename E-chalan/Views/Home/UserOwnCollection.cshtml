@@ -1,0 +1,112 @@
+﻿@model E_chalan.Models.DTO.UserOwnCollectionViewModel
+@{
+    ViewData["Title"] = "My Collection";
+}
+
+<style>
+    /* Page layout */
+    .section-title {
+        font-size: 1.1rem;
+        font-weight: bold;
+        margin: 20px 0 15px;
+        color: #333;
+        border-left: 4px solid #007bff;
+        padding-left: 10px;
+    }
+
+    /* Card styling */
+    .info-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.2s ease-in-out;
+    }
+
+        .info-card:hover {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+    /* Grid layout */
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px 20px;
+    }
+
+    /* Item styling */
+    .info-item {
+        background: #f8f9fa;
+        padding: 12px 15px;
+        border-radius: 6px;
+        border: 1px solid #dee2e6;
+        transition: background 0.2s;
+    }
+
+        .info-item:hover {
+            background: #eef2f7;
+        }
+
+    /* Text styles */
+    .data-label {
+        font-weight: 500;
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .data-value {
+        font-weight: 600;
+        color: #212529;
+        font-size: 1rem;
+        margin-top: 2px;
+    }
+</style>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-person-lines-fill me-2"></i>My Collection</h5>
+    </div>
+
+    <div class="card-body">
+
+        <!-- User Info -->
+        <div class="info-card">
+            <div class="section-title">User Information</div>
+            <div class="info-grid">
+                <div class="info-item"><div class="data-label">Name</div><div class="data-value">@Model.Name</div></div>
+                <div class="info-item"><div class="data-label">Username</div><div class="data-value">@Model.Username</div></div>
+                <div class="info-item"><div class="data-label">Mobile</div><div class="data-value">@Model.MobileNo</div></div>
+                <div class="info-item"><div class="data-label">Email</div><div class="data-value">@Model.EmailId</div></div>
+                <div class="info-item"><div class="data-label">Address</div><div class="data-value">@Model.Address</div></div>
+                <div class="info-item"><div class="data-label">Headquarter</div><div class="data-value">@Model.Headquarter</div></div>
+                <div class="info-item"><div class="data-label">Zone</div><div class="data-value">@Model.Zone</div></div>
+                <div class="info-item"><div class="data-label">Police Station</div><div class="data-value">@Model.PoliceStation</div></div>
+            </div>
+        </div>
+
+        <!-- Today's Summary -->
+        <div class="info-card">
+            <div class="section-title">Today's Summary</div>
+            <div class="info-grid">
+                <div class="info-item"><div class="data-label">Total Challans</div><div class="data-value">@Model.TodayTotalCount</div></div>
+                <div class="info-item"><div class="data-label">Total Amount</div><div class="data-value">₹@Model.TodayTotalAmount</div></div>
+                <div class="info-item"><div class="data-label">Challan Count</div><div class="data-value">@Model.ChallanCount</div></div>
+                <div class="info-item"><div class="data-label">Challan Amount</div><div class="data-value">₹@Model.ChallanAmount</div></div>
+                <div class="info-item"><div class="data-label">Receipt Count</div><div class="data-value">@Model.ReceiptCount</div></div>
+                <div class="info-item"><div class="data-label">Receipt Amount</div><div class="data-value">₹@Model.ReceiptAmount</div></div>
+            </div>
+        </div>
+
+        <!-- All Time Summary -->
+        <div class="info-card">
+            <div class="section-title">All Time Summary</div>
+            <div class="info-grid">
+                <div class="info-item"><div class="data-label">Total Challans</div><div class="data-value">@Model.UserAllTimeCount</div></div>
+                <div class="info-item"><div class="data-label">Total Amount</div><div class="data-value">₹@Model.UserAllTimeAmount</div></div>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<E_chalan.Models.TblZoneMaster>
+
+@{
+    ViewData["Title"] = "Zone List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int serialNo = 1;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary">Zone List</h2>
+        <a class="btn btn-success" asp-action="Create">
+            <i class="bi bi-plus-circle"></i> Add New
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover shadow-sm bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>S.No</th>
+                <th>@Html.DisplayNameFor(model => model.First().ZoneName)</th>
+                <th>@Html.DisplayNameFor(model => model.First().IsActive)</th>
+               
+                <th>@Html.DisplayNameFor(model => model.First().HeadquarterName)</th>
+                <th style="width:160px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@serialNo</td>
+                    <td>@item.ZoneName</td>
+                    <td>@item.IsActive</td>
+                    <td>@item.HeadquarterName</td>
+                    <td>
+                        <div class="btn-group">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.ZoneId">Edit</a>
+                            <a class="btn btn-sm btn-outline-info" asp-action="Details" asp-route-id="@item.ZoneId">Details</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.ZoneId">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                serialNo++;
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,316 @@
+﻿@model E_chalan.Models.TblUserMaster
+
+
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white rounded-top-4">
+            <h4 class="mb-0"><i class="bi bi-person-plus-fill me-2"></i> Add New User</h4>
+        </div>
+        <div class="card-body p-4">
+
+            <form asp-controller="UserMasters" asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- SECTION 1: Role & Location -->
+                <div class="mb-4 p-3 border rounded-3 shadow-sm">
+                    <h5 class="mb-3 text-primary"><i class="bi bi-geo-alt-fill me-2"></i>Role & Location</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Select Location Type</label>
+                            <div class="d-flex flex-wrap gap-3 mt-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="locationType" value="headquarter" id="rbHeadquarter">
+                                    <label class="form-check-label" for="rbHeadquarter">Headquarter</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="locationType" value="zone" id="rbZone">
+                                    <label class="form-check-label" for="rbZone">Zone</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="locationType" value="policestation" id="rbPoliceStation">
+                                    <label class="form-check-label" for="rbPoliceStation">Police Station</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="locationType" value="post" id="rbPost">
+                                    <label class="form-check-label" for="rbPost">Post</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="locationType" value="post" checked id="rbPolice">
+                                    <label class="form-check-label" for="rbPolice">Police</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="SelectedRoleId" class="form-label fw-semibold">Select Role</label>
+                            @Html.DropDownListFor(model => model.SelectedRoleId,
+                                     (IEnumerable<SelectListItem>)ViewBag.Roles,
+                                     "-- Select Role --",
+                                     new { @class = "form-select shadow-sm" })
+                        </div>
+                    </div>
+
+                    <!-- Location Dropdowns -->
+                    <div class="row">
+                        <div class="col-md-3 mb-3" id="divHeadquarter">
+                            <label asp-for="HeadquarterId" class="form-label fw-semibold">Headquarter</label>
+                            <select asp-for="HeadquarterId" class="form-select shadow-sm" asp-items="ViewBag.Headquarters" id="ddlHeadquarter">
+                                <option value="">-- Select Headquarter --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3" id="divZone">
+                            <label asp-for="ZoneId" class="form-label fw-semibold">Zone</label>
+                            <select asp-for="ZoneId" class="form-select shadow-sm" id="ddlZone">
+                                <option value="">-- Select Zone --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3" id="divPoliceStation">
+                            <label asp-for="PoliceStationId" class="form-label fw-semibold">Police Station</label>
+                            <select asp-for="PoliceStationId" class="form-select shadow-sm" id="ddlPoliceStation">
+                                <option value="">-- Select Police Station --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3" id="divPost">
+                            <label asp-for="postid" class="form-label fw-semibold">Post</label>
+                            <select asp-for="postid" class="form-select shadow-sm" id="ddlPost">
+                                <option value="">-- Select Post --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: User Info -->
+                <div class="mb-4 p-3 border rounded-3 shadow-sm">
+                    <h5 class="mb-3 text-primary"><i class="bi bi-person-fill me-2"></i>User Information</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold">First Name</label>
+                            <input asp-for="Name" class="form-control shadow-sm" placeholder="Enter first name">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="lastname" class="form-label fw-semibold">Last Name</label>
+                            <input asp-for="lastname" class="form-control shadow-sm" placeholder="Enter last name">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="MobileNo" class="form-label fw-semibold">Mobile No</label>
+                            <input asp-for="MobileNo" class="form-control shadow-sm" placeholder="Enter mobile number">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="empid" class="form-label fw-semibold">Emp Id</label>
+                            <input asp-for="empid" class="form-control shadow-sm" placeholder="Enter Emp Id">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="nationalid" class="form-label fw-semibold">National Id</label>
+                            <input asp-for="nationalid" class="form-control shadow-sm" placeholder="Enter National Id">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="EmailId" class="form-label fw-semibold">Email</label>
+                            <input asp-for="EmailId" class="form-control shadow-sm" placeholder="Enter email">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label asp-for="Address" class="form-label fw-semibold">Address</label>
+                            <textarea asp-for="Address" class="form-control shadow-sm" placeholder="Enter address"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: Account Settings -->
+                <div class="mb-4 p-3 border rounded-3 shadow-sm">
+                    <h5 class="mb-3 text-primary"><i class="bi bi-lock-fill me-2"></i>Account Settings</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Username" class="form-label fw-semibold"></label>
+                            <input asp-for="Username" class="form-control shadow-sm" placeholder="Enter username">
+                            <span asp-validation-for="Username" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="IsActive" class="form-label fw-semibold">Status</label>
+                            <select asp-for="IsActive" class="form-select shadow-sm">
+                                <option value="">-- Select --</option>
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold">Password</label>
+                            <div class="input-group shadow-sm">
+                                <input asp-for="Password" class="form-control" type="password" id="txtPassword" placeholder="Enter password">
+                                <button type="button" class="btn btn-outline-secondary" id="togglePassword"><i class="bi bi-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Confirm Password</label>
+                            <div class="input-group shadow-sm">
+                                <input type="password" class="form-control" id="txtConfirmPassword" name="ConfirmPassword" placeholder="Confirm password">
+                                <button type="button" class="btn btn-outline-secondary" id="toggleConfirmPassword"><i class="bi bi-eye"></i></button>
+                            </div>
+                            <span class="text-danger small" id="confirmPasswordError"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left-circle"></i> Back</a>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Label ko dark black */
+    .form-label {
+        color: #000; /* pure black */
+        font-weight: 600; /* thoda bold */
+    }
+
+    .form-label fw-semibold
+    {
+        color: #000; /* pure black */
+        font-weight: 600; /* thoda bold */
+    }
+    /* Textbox border dark black */
+    .form-control {
+        border: 2px solid #000 !important; /* thick black border */
+    }
+
+    .form-select{
+        border: 2px solid #000 !important;
+    }
+        /* Optional: focus hone par bhi black border hi rahe */
+        .form-control:focus {
+            border-color: #000 !important;
+            box-shadow: none; /* blue glow remove */
+        }
+
+</style>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script>
+        $(document).ready(function () {
+
+            $('#ddlHeadquarter').change(function () {
+                var hqId = $(this).val();
+                $('#ddlZone').html('<option value="">-- Select Zone --</option>');
+                $('#ddlPoliceStation').html('<option value="">-- Select Police Station --</option>');
+
+                if (hqId) {
+                    $.get('/UserMasters/GetZonesByHeadquarter/' + hqId, function (data) {
+                        $.each(data, function (index, item) {
+                            $('#ddlZone').append($('<option>', {
+                                value: item.value,
+                                text: item.text
+                            }));
+                        });
+                    });
+                }
+            });
+
+            $('#ddlZone').change(function () {
+                var zoneId = $(this).val();
+                $('#ddlPoliceStation').html('<option value="">-- Select Police Station --</option>');
+
+                if (zoneId) {
+                    $.get('/UserMasters/GetPoliceStationsByZone/' + zoneId, function (data) {
+                        $.each(data, function (index, item) {
+                            $('#ddlPoliceStation').append($('<option>', {
+                                value: item.value,
+                                text: item.text
+                            }));
+                        });
+                    });
+                }
+            });
+            $('#ddlPoliceStation').change(function () {
+                var zoneId = $(this).val();
+                $('#ddlPost').html('<option value="">-- Select Post --</option>');
+
+                if (zoneId) {
+                    $.get('/UserMasters/GetPostByPolicestationId/' + zoneId, function (data) {
+                        $.each(data, function (index, item) {
+                            $('#ddlPost').append($('<option>', {
+                                value: item.value,
+                                text: item.text
+                            }));
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+                $(document).ready(function () {
+            // Default me sab dropdown hide
+            $("#divHeadquarter, #divZone, #divPoliceStation, #divPost").show();
+
+            $("input[name='locationType']").change(function () {
+                var selected = $(this).val();
+
+                if (selected === "headquarter") {
+                    $("#divHeadquarter").show();
+                    $("#divZone, #divPoliceStation, #divPost").hide();
+                }
+                else if (selected === "zone") {
+                    $("#divZone, #divHeadquarter").show();
+                    $(" #divPoliceStation, #divPost").hide();
+                }
+                else if (selected === "policestation") {
+                    $("#divPoliceStation, #divHeadquarter, #divZone").show();
+                     $("#divPost").hide();
+                }
+                else if (selected === "post") {
+                    $("#divPoliceStation, #divHeadquarter, #divZone, #divPost").show();
+                     // $("#divPost").hide();
+                }
+            });
+        });
+
+    </script>
+    <script>
+        // Show/Hide Password
+        $("#togglePassword").click(function () {
+            let input = $("#txtPassword");
+            let icon = $(this).find("i");
+
+            if (input.attr("type") === "password") {
+                input.attr("type", "text");
+                icon.removeClass("bi-eye").addClass("bi-eye-slash");
+            } else {
+                input.attr("type", "password");
+                icon.removeClass("bi-eye-slash").addClass("bi-eye");
+            }
+        });
+
+        // Show/Hide Confirm Password
+        $("#toggleConfirmPassword").click(function () {
+            let input = $("#txtConfirmPassword");
+            let icon = $(this).find("i");
+
+            if (input.attr("type") === "password") {
+                input.attr("type", "text");
+                icon.removeClass("bi-eye").addClass("bi-eye-slash");
+            } else {
+                input.attr("type", "password");
+                icon.removeClass("bi-eye-slash").addClass("bi-eye");
+            }
+        });
+
+        // Confirm Password Match Validation
+        $("form").submit(function (e) {
+            let password = $("#txtPassword").val();
+            let confirmPassword = $("#txtConfirmPassword").val();
+
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                $("#confirmPasswordError").text("Passwords do not match");
+            } else {
+                $("#confirmPasswordError").text("");
+            }
+        });
+    </script>
+}

@@ -1,0 +1,50 @@
+﻿@model E_chalan.Models.TblModesOfPayment
+
+@{
+    ViewData["Title"] = "Add Payment Mode";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Add New Payment Mode</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="PaymentModeName" class="form-label fw-semibold">Payment Mode Name</label>
+                        <input asp-for="PaymentModeName" class="form-control" placeholder="Enter Payment Mode Name" />
+                        <span asp-validation-for="PaymentModeName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="IsActive" class="form-label fw-semibold">Is Active</label>
+                        <select asp-for="IsActive" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                        <span asp-validation-for="IsActive" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                
+
+                <div class="d-flex">
+                    <a asp-action="Index" class="btn btn-secondary m-1">
+                        <i class="bi bi-arrow-left-circle"></i> Back
+                    </a>
+                    <button type="submit" class="btn btn-primary m-1">
+                        <i class="bi bi-check-circle"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

@@ -1,0 +1,45 @@
+﻿@model E_chalan.Models.TblRoleMaster
+
+@{
+    ViewData["Title"] = "Delete Role";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 fw-semibold">Role Name</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.RoleName)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Is Active</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.IsActive)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Created By</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedBy)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Created Date</dt>
+                <dd class="col-sm-9">@Model.CreatedDate?.ToString("dd-MM-yyyy")</dd>
+
+                <dt class="col-sm-3 fw-semibold">Updated By</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.UpdatedBy)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Updated Date</dt>
+                <dd class="col-sm-9">@Model.UpdatedDate?.ToString("dd-MM-yyyy")</dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="RoleId" />
+
+                <div class="d-flex">
+                    <a asp-action="Index" class="btn btn-secondary m-1">
+                        <i class="bi bi-arrow-left-circle"></i> Back
+                    </a>
+                    <button type="submit" class="btn btn-danger m-1">
+                        <i class="bi bi-trash3-fill"></i> Confirm Delete
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

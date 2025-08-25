@@ -1,0 +1,47 @@
+﻿@model E_chalan.Models.TblModesOfPayment
+
+@{
+    ViewData["Title"] = "Edit Payment Mode";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Edit Payment Mode</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="PaymentModeId" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="PaymentModeName" class="form-label"></label>
+                            <input asp-for="PaymentModeName" class="form-control" />
+                            <span asp-validation-for="PaymentModeName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="IsActive" class="form-label"></label>
+                            <input asp-for="IsActive" class="form-control" />
+                            <span asp-validation-for="IsActive" class="text-danger"></span>
+                        </div>
+
+                       
+                    </div>
+
+                  
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

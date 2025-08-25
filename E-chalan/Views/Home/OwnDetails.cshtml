@@ -1,0 +1,61 @@
+﻿@model E_chalan.Models.DTO.UsaerInformation
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<style>
+    .profile-card {
+        max-width: 700px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .profile-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: #0d6efd;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .profile-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .profile-item:last-child {
+        border-bottom: none;
+    }
+
+    .label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .value {
+        float: right;
+        color: #555;
+    }
+</style>
+
+<div class="profile-card">
+    <div class="profile-title">
+        👤 My Profile
+    </div>
+
+    <div class="profile-item"><span class="label">Username:</span> <span class="value">@Model.Username</span></div>
+    <div class="profile-item"><span class="label">Full Name:</span> <span class="value">@Model.Name</span></div>
+    <div class="profile-item"><span class="label">Mobile No:</span> <span class="value">@Model.MobileNo</span></div>
+    <div class="profile-item"><span class="label">Email ID:</span> <span class="value">@Model.EmailId</span></div>
+    <div class="profile-item"><span class="label">Address:</span> <span class="value">@Model.Address</span></div>
+    <div class="profile-item"><span class="label">Headquarter:</span> <span class="value">@Model.Headquarter</span></div>
+    <div class="profile-item"><span class="label">Zone:</span> <span class="value">@Model.Zone</span></div>
+    <div class="profile-item"><span class="label">Police Station:</span> <span class="value">@Model.PoliceStation</span></div>
+    <div class="profile-item"><span class="label">Account Status:</span> <span class="value text-success">@(Model.IsActive)</span></div>
+</div>
+

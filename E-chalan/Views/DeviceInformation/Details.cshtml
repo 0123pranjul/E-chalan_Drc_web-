@@ -1,0 +1,90 @@
+﻿@model E_chalan.Models.tbl_device_information
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>tbl_device_information</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.device_name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.device_name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.device_id)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.device_id)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.device_imei_1)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.device_imei_1)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.device_imei_2)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.device_imei_2)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.model_no)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.model_no)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.company_name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.company_name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.version_no)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.version_no)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.is_active)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.is_active)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.created_date)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.created_date)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.created_by)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.created_by)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.updated_date)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.updated_date)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.updated_by)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.updated_by)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.srno">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

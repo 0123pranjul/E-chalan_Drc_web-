@@ -1,0 +1,143 @@
+﻿@model E_chalan.Services.ViewModel.AssignMenuPermissionViewModel
+@using System.Text.Encodings.Web
+
+@{
+    ViewData["Title"] = "Assign Menu Permissions";
+
+    void RenderMenu(List<E_chalan.Services.ViewModel.MenuPermissionDto> menus, string parentPrefix)
+    {
+        for (int i = 0; i < menus.Count; i++)
+        {
+            var menu = menus[i];
+            var fieldPrefix = $"{parentPrefix}[{i}]";
+            var level = menu.Level ?? 0;
+            <tr class="menu-level-@level">
+                <td class="menu-name" style="padding-left:@(level * 20)px">
+                    <input type="hidden" name="@($"{fieldPrefix}.MenuId")" value="@menu.MenuId" />
+                    <input type="hidden" name="@($"{fieldPrefix}.MenuName")" value="@menu.MenuName" />
+                    <input type="hidden" name="@($"{fieldPrefix}.Level")" value="@menu.Level" />
+                    @menu.MenuName
+                </td>
+                <td>
+                    <input type="checkbox" name="@($"{fieldPrefix}.CanRead")" value="true" @(menu.CanRead ? "checked" : "") /> Read
+                    <input type="checkbox" name="@($"{fieldPrefix}.CanWrite")" value="true" @(menu.CanWrite ? "checked" : "") /> Write
+                    <input type="checkbox" name="@($"{fieldPrefix}.CanDelete")" value="true" @(menu.CanDelete ? "checked" : "") /> Delete
+                </td>
+                <td>
+                    <input type="checkbox" class="checkAllRow" />
+                </td>
+            </tr>
+            if (menu.Children != null && menu.Children.Any())
+            {
+                RenderMenu(menu.Children, $"{fieldPrefix}.Children");
+            }
+        }
+    }
+}
+
+
+<div class="container mt-4">
+    <h2 class="text-primary">@ViewData["Title"]</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form method="post" asp-action="MenuAsign">
+                <div class="form-group mb-3">
+                    <label for="role">Select Role</label>
+                    <select id="role" name="SelectedRole" class="form-control" required>
+                        <option value="">--Select Role--</option>
+                        @foreach (var role in Model.Roles)
+                        {
+                            <option value="@role.Value">@role.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Menu</th>
+                            <th>Permissions</th>
+                            <th>
+                                <input type="checkbox" id="selectAll" /> All
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            RenderMenu(Model.MenuPermissions, "MenuPermissions");
+                        }
+
+                    </tbody>
+                </table>
+
+                <button type="submit" class="btn btn-success">Save Permissions</button>
+            </form>
+        </div>
+    </div>
+</div>
+<style>
+    .menu-level-0 {
+        background-color: #f0f8ff; /* Light blue for parent */
+        font-weight: bold;
+    }
+
+    .menu-level-1 {
+        background-color: #f9f9f9; /* Gray for level 1 */
+    }
+
+    .menu-level-2 {
+        background-color: #fcfcfc; /* Lighter for level 2 */
+    }
+
+    .menu-name {
+        vertical-align: middle;
+    }
+</style>
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Role change
+            $('#role').change(function () {
+                var roleId = $(this).val();
+                if (roleId) {
+                    $.ajax({
+                        url: '@Url.Action("GetMenuPermissionsByRole", "Home")',
+                        type: 'GET',
+                        data: { roleId: roleId },
+                        success: function (data) {
+                            $('input[type="checkbox"]').prop('checked', false);
+                            data.forEach(function (perm) {
+                                if (perm.readPerm)
+                                    $('input[name$=".MenuId"][value="' + perm.menuId + '"]').closest('tr').find('input[name$=".CanRead"]').prop('checked', true);
+                                if (perm.writePerm)
+                                    $('input[name$=".MenuId"][value="' + perm.menuId + '"]').closest('tr').find('input[name$=".CanWrite"]').prop('checked', true);
+                                if (perm.deletePerm)
+                                    $('input[name$=".MenuId"][value="' + perm.menuId + '"]').closest('tr').find('input[name$=".CanDelete"]').prop('checked', true);
+                            });
+                        },
+                        error: function () {
+                            alert("Failed to load permissions.");
+                        }
+                    });
+                }
+            });
+
+            // Select all
+            $('#selectAll').on('change', function () {
+                $('input[type="checkbox"]').not('#selectAll').prop('checked', this.checked);
+            });
+
+            // Per row select all
+            $('.checkAllRow').on('change', function () {
+                var row = $(this).closest('tr');
+                row.find('input[type="checkbox"]').not(this).prop('checked', this.checked);
+            });
+        });
+               
+
+    </script>
+}
+

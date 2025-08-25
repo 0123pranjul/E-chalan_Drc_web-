@@ -1,0 +1,76 @@
+﻿@model E_chalan.Models.TblChallanSubCategory
+
+@{
+    ViewData["Title"] = "Edit Challan SubCategory";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Edit Challan SubCategory</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="ChallanSubCategoryId" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ChallanSubCategoryName" class="form-label"></label>
+                            <input asp-for="ChallanSubCategoryName" class="form-control" />
+                            <span asp-validation-for="ChallanSubCategoryName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ChallanCategoryId" class="form-label">Select Challan Category</label>
+                            <select id="ChallanCategoryId" name="ChallanCategoryId" class="form-control">
+                                <option value="">-- Loading Challan Category... --</option>
+                            </select>
+                            <span asp-validation-for="ChallanCategoryId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="IsActive" class="form-label"></label>
+                            <input asp-for="IsActive" class="form-control" />
+                            <span asp-validation-for="IsActive" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script>
+        var baseApiUrl = "@ViewBag.ApiBaseUrl";
+        var selectedChallanCategoryId = "@Model.ChallanCategoryId";
+
+        $(document).ready(function () {
+            $.ajax({
+                url: baseApiUrl + '/TblChallanCategories/GetTblChallanCategories',
+                method: 'GET',
+                success: function (data) {
+                    var $dropdown = $('#ChallanCategoryId');
+                    $dropdown.empty();
+                    $dropdown.append('<option value="">-- Select Challan Categories --</option>');
+
+                    $.each(data, function (i, item) {
+                        var selected = item.challanCategoryId == selectedChallanCategoryId ? 'selected' : '';
+                        $dropdown.append('<option value="' + item.challanCategoryId + '" ' + selected + '>' + item.challanCategoryName + '</option>');
+                    });
+                },
+                error: function () {
+                    alert('Failed to load Challan Categories list from API.');
+                }
+            });
+        });
+    </script>
+}

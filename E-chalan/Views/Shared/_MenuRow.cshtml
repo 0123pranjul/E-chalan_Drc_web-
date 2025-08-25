@@ -1,0 +1,46 @@
+﻿@model Tuple<E_chalan.Services.ViewModel.MenuPermissionDto, int, string>
+
+@{
+    var menu = Model.Item1;
+    var index = Model.Item2;
+    var prefix = Model.Item3;
+}
+
+<tr>
+    <td>
+        @if (menu.ParentId != null)
+        {
+            <span style="padding-left: 30px;">↳</span>
+        }
+        @menu.MenuName
+    </td>
+    <td>
+        <input type="hidden" name="@($"{prefix}[{index}].MenuId")" value="@menu.MenuId" />
+
+        <!-- READ -->
+        <input type="hidden" name="@($"{prefix}[{index}].CanRead")" value="false" />
+        <input type="checkbox" name="@($"{prefix}[{index}].CanRead")" class="perm-checkbox"
+               data-menuid="@menu.MenuId" value="true" @(menu.CanRead ? "checked" : "") /> Read
+
+        <!-- WRITE -->
+        <input type="hidden" name="@($"{prefix}[{index}].CanWrite")" value="false" />
+        <input type="checkbox" name="@($"{prefix}[{index}].CanWrite")" class="perm-checkbox"
+               data-menuid="@menu.MenuId" value="true" @(menu.CanWrite ? "checked" : "") /> Write
+
+        <!-- DELETE -->
+        <input type="hidden" name="@($"{prefix}[{index}].CanDelete")" value="false" />
+        <input type="checkbox" name="@($"{prefix}[{index}].CanDelete")" class="perm-checkbox"
+               data-menuid="@menu.MenuId" value="true" @(menu.CanDelete ? "checked" : "") /> Delete
+    </td>
+    <td>
+        <input type="checkbox" class="checkAllRow" data-row-index="@index" />
+    </td>
+</tr>
+
+@if (menu.Children != null && menu.Children.Count > 0)
+{
+    for (int j = 0; j < menu.Children.Count; j++)
+    {
+        @Html.Partial("_MenuRow", Tuple.Create(menu.Children[j], j, $"{prefix}[{index}].Children"))
+    }
+}

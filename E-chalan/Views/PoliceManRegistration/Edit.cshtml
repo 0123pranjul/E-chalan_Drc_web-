@@ -1,0 +1,116 @@
+﻿@model E_chalan.Models.TblPoliceRegistration
+
+@{
+    ViewData["Title"] = "Edit Police";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Edit Police</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="PoliceId" />
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Username" class="form-label"></label>
+                            <input asp-for="Username" class="form-control" />
+                            <span asp-validation-for="Username" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" class="form-control" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="MobileNo" class="form-label"></label>
+                            <input asp-for="MobileNo" class="form-control" />
+                            <span asp-validation-for="MobileNo" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="EmailId" class="form-label"></label>
+                            <input asp-for="EmailId" class="form-control" />
+                            <span asp-validation-for="EmailId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Address" class="form-label"></label>
+                            <input asp-for="Address" class="form-control" />
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="PoliceStationId" class="form-label">Select Police Station</label>
+                            <select id="PoliceStationId" name="PoliceStationId" class="form-control">
+                                <option value="">-- Loading Police Stations... --</option>
+                            </select>
+                            <span asp-validation-for="PoliceStationId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="col-md-6">
+                            <label asp-for="IsActive" class="form-label fw-semibold">Is Active</label>
+                            <select asp-for="IsActive" class="form-select">
+                                <option value="">-- Select --</option>
+                                <option value="true">Yes</option>
+                                <option value="false">No</option>
+                            </select>
+                            <span asp-validation-for="IsActive" class="text-danger small"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="DeviceId" class="form-label"></label>
+                            <input asp-for="DeviceId" class="form-control" />
+                            <span asp-validation-for="DeviceId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script>
+        var baseApiUrl = "@ViewBag.ApiBaseUrl";
+        var selectedPolicestationId = "@Model.PoliceStationId";
+
+        $(document).ready(function () {
+            $.ajax({
+                url: baseApiUrl + '/TblPoliceStationRegistrations/GetTblPoliceStationRegistrations',
+                method: 'GET',
+                success: function (data) {
+                    var $dropdown = $('#PoliceStationId');
+                    $dropdown.empty();
+                    $dropdown.append('<option value="">-- Select Police Station --</option>');
+                    $.each(data, function (i, item) {
+                        var selected = item.policeStationId == selectedPolicestationId ? 'selected' : '';
+                        $dropdown.append('<option value="' + item.policeStationId + '" ' + selected + '>' + item.stationName + '</option>');
+                    });
+                },
+                error: function () {
+                    alert('Failed to load police station list from API.');
+                }
+            });
+        });
+    </script>
+}

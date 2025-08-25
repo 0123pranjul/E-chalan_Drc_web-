@@ -1,0 +1,568 @@
+﻿
+/* === Base === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+a {
+    cursor: pointer;
+}
+
+/* === Header === */
+header {
+    padding: 12px 30px;
+    background-color: #f5f7fa;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #222;
+        letter-spacing: 1px;
+    }
+
+/* === Banner === */
+.banner {
+    background-color: #e0f7fa;
+    padding: 10px 30px;
+    font-size: 1rem;
+    color: #00796b;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* === Navigation === */
+nav {
+    background-color: #1565c0;
+    padding: 10px 30px;
+    color: white;
+    font-weight: 600;
+    display: flex;
+    gap: 20px;
+    user-select: none;
+}
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        transition: background-color 0.25s ease;
+        font-size: 0.95rem;
+    }
+
+        nav a:hover, nav a.active {
+            background-color: #0d47a1;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        nav a.login-btn {
+            background-color: #ff8c00;
+            box-shadow: 0 4px 12px rgba(255,140,0,0.5);
+            font-weight: 700;
+            letter-spacing: 0.8px;
+        }
+
+            nav a.login-btn:hover {
+                background-color: #e67e00;
+                box-shadow: 0 6px 20px rgba(230,126,0,0.7);
+            }
+
+/* === Main container === */
+main.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    display: flex;
+    gap: 40px;
+    padding: 0 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* === Notice Board & Challan Details === */
+.notice-board, .challan-details {
+    background-color: white;
+    flex: 1 1 450px;
+    border-radius: 15px;
+    padding: 30px 35px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+    transition: box-shadow 0.3s ease;
+}
+
+    .notice-board:hover, .challan-details:hover {
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    .notice-board h2, .challan-details h2 {
+        margin-top: 0;
+        font-weight: 700;
+        font-size: 1.8rem;
+        color: #222;
+        text-align: center;
+        margin-bottom: 15px;
+        letter-spacing: 0.8px;
+    }
+
+    .notice-board p.subtitle, .challan-details p.subtitle {
+        font-size: 1.05rem;
+        text-align: center;
+        color: #555;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .notice-board ul {
+        list-style-type: none;
+        padding-left: 0;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+
+        .notice-board ul li {
+            padding: 12px 0;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #eee;
+            color: #333;
+            transition: background-color 0.2s ease;
+            border-radius: 4px;
+        }
+
+            .notice-board ul li:hover {
+                background-color: #ffecdb;
+            }
+
+            .notice-board ul li a {
+                color: #e65100;
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+                .notice-board ul li a:hover {
+                    text-decoration: underline;
+                }
+
+    .notice-board .note {
+        margin-top: 25px;
+        font-weight: 700;
+        color: #222;
+        font-size: 1rem;
+        border-top: 1px solid #eee;
+        padding-top: 18px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+        letter-spacing: 0.05em;
+    }
+
+        .notice-board .note strong {
+            color: #e65100;
+        }
+
+    /* === Challan Details Form === */
+    .challan-details form {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .challan-details .radio-group {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+        .challan-details .radio-group label {
+            cursor: pointer;
+            position: relative;
+            padding-left: 30px;
+            font-weight: 700;
+            user-select: none;
+            color: #555;
+            font-size: 1rem;
+            letter-spacing: 0.03em;
+        }
+
+        .challan-details .radio-group input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+            .challan-details .radio-group input[type="radio"] + label::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 6px;
+                width: 20px;
+                height: 20px;
+                border: 2px solid #26a69a;
+                border-radius: 50%;
+                background: white;
+                transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .challan-details .radio-group input[type="radio"]:checked + label::before {
+                background: #26a69a;
+                box-shadow: 0 0 0 5px #a7ffeb;
+            }
+
+    .challan-details .form-group {
+        margin-bottom: 25px;
+    }
+
+    .challan-details label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #444;
+        letter-spacing: 0.02em;
+    }
+
+    .challan-details input[type="text"] {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 1.1rem;
+        border: 1.8px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        font-weight: 600;
+    }
+
+        .challan-details input[type="text"]:focus {
+            border-color: #26a69a;
+            outline: none;
+            box-shadow: 0 0 10px #26a69aaa;
+        }
+
+/* Captcha */
+.captcha-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.captcha-image {
+    background-color: #222;
+    color: white;
+    font-weight: 900;
+    font-family: monospace;
+    font-size: 24px;
+    padding: 8px 22px;
+    letter-spacing: 5px;
+    user-select: none;
+    border-radius: 8px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 0 8px #000;
+}
+
+.captcha-refresh {
+    cursor: pointer;
+    font-size: 28px;
+    user-select: none;
+    color: #26a69a;
+    transition: color 0.3s ease;
+    font-weight: 900;
+}
+
+    .captcha-refresh:hover {
+        color: #00796b;
+    }
+
+.challan-details button {
+    background-color: #26a69a;
+    border: none;
+    padding: 14px 30px;
+    font-weight: 800;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.15rem;
+    transition: background-color 0.3s ease, box-shadow 0.25s ease;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 15px #26a69aaa;
+}
+
+    .challan-details button:hover {
+        background-color: #00796b;
+        box-shadow: 0 6px 20px #00796baa;
+    }
+
+/* === Responsive === */
+@media (max-width: 860px) {
+    main .container {
+        flex-direction: column;
+        margin: 30px 20px;
+    }
+
+    .notice-board, .challan-details {
+        max-width: 100%;
+    }
+}
+
+/* === Login Modal === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.55);
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInModal 0.3s ease forwards;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: #fff;
+    padding: 35px 40px;
+    border-radius: 15px;
+    max-width: 430px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.2);
+    font-weight: 600;
+    user-select: none;
+    animation: slideDownModal 0.3s ease forwards;
+}
+
+@keyframes slideDownModal {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    font-size: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #555;
+    font-weight: 700;
+    line-height: 1;
+    transition: color 0.25s ease;
+}
+
+    .close-btn:hover {
+        color: #000;
+    }
+
+/* Login Box */
+.login-box h3 {
+    margin-bottom: 30px;
+    font-weight: 800;
+    font-size: 1.7rem;
+    color: #1565c0;
+    letter-spacing: 1.2px;
+    text-align: center;
+    user-select: none;
+}
+
+.login-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+    padding: 12px 16px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+    .login-box input[type="text"]:focus,
+    .login-box input[type="password"]:focus {
+        outline: none;
+        border-color: #1565c0;
+        box-shadow: 0 0 12px #1565c0aa;
+    }
+
+/* Password toggle */
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+    .input-group .toggle-password {
+        position: absolute;
+        right: 14px;
+        cursor: pointer;
+        user-select: none;
+        font-size: 1.2rem;
+        color: #1565c0;
+        transition: color 0.25s ease;
+    }
+
+        .input-group .toggle-password:hover {
+            color: #0d47a1;
+        }
+
+/* Button */
+.login-box button[type="submit"] {
+    background-color: #1565c0;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 18px #1565c0bb;
+}
+
+    .login-box button[type="submit"]:hover {
+        background-color: #0d47a1;
+        box-shadow: 0 6px 24px #0d47a1cc;
+    }
+
+.single-row-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: initial; /* so they stack on small screens */
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 15px;
+}
+
+.notice-board, .challan-details {
+    flex: 1 1 450px; /* grow & shrink with base width */
+    background: white;
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+    /* Optional: make form scrollable or full width */
+    .challan-details form {
+        max-width: 100%;
+    }
+
+@media (max-width: 900px) {
+    .single-row-container {
+        flex-direction: column;
+        margin: 20px 15px;
+    }
+}
+
+
+
+
+
+
+
+/* Card Styling */
+#challanResult .card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    background-color: #fff;
+}
+
+/* Table Styling */
+#challanResult table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+}
+
+#challanResult thead th {
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    color: white;
+    font-weight: 600;
+    padding: 12px;
+    text-align: center;
+    border: none;
+}
+
+#challanResult tbody td {
+    padding: 10px 12px;
+    vertical-align: middle;
+    text-align: center;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Hover effect */
+#challanResult tbody tr:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.01);
+    transition: all 0.2s ease-in-out;
+}
+
+/* Status badges */
+.status-paid {
+    color: #fff;
+    background-color: #28a745;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.status-pending {
+    color: #212529;
+    background-color: #ffc107;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.status-failed {
+    color: #fff;
+    background-color: #dc3545;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* Badge in card header */
+#totalChallans {
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+
+

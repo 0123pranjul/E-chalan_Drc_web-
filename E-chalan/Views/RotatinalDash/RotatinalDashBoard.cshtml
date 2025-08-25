@@ -1,0 +1,112 @@
+﻿@{
+    ViewData["Title"] = "Rotational Dashboard";
+    var todayData = ViewBag.TodayData as List<E_chalan.Models.DTO.ZoneChallanStatusChartDto>;
+    var allTimeData = ViewBag.AllTimeData as List<E_chalan.Models.DTO.ZoneChallanStatusChartDto>;
+}
+
+
+
+@* <div class="row">
+    <div class="col-md-6">
+        <h4 class="text-center">Today's Data</h4>
+        @foreach (var item in todayData)
+        {
+            <div class="card mb-2">
+                <div class="card-body">
+                    <h5 class="card-title">@item.ZoneName</h5>
+                    <p>✅ Paid: @item.PaidCount</p>
+                    <p>❌ Unpaid: @item.UnpaidCount</p>
+                    <p>🚫 Rejected: @item.RejectedCount</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <h4 class="text-center">All-Time Data</h4>
+        @foreach (var item in allTimeData)
+        {
+            <div class="card mb-2">
+                <div class="card-body">
+                    <h5 class="card-title">@item.ZoneName</h5>
+                    <p>✅ Paid: @item.PaidCount</p>
+                    <p>❌ Unpaid: @item.UnpaidCount</p>
+                    <p>🚫 Rejected: @item.RejectedCount</p>
+                </div>
+            </div>
+        }
+    </div>
+</div> *@
+
+<hr />
+
+<div class="text-center my-4">
+    <h3>Live Rotating Zone Summary</h3>
+    <div id="zonePartialContainer" class="fade-slide-container">
+        <div class="text-muted">Loading...</div>
+    </div>
+</div>
+
+<style>
+    .fade-slide-container {
+        position: relative;
+        overflow: hidden;
+        min-height: 200px;
+    }
+
+        .fade-slide-container .zone-content {
+            animation: fadeSlideIn 0.8s ease-in-out;
+        }
+
+    @@keyframes fadeSlideIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    }
+</style>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        const partialUrls = [
+            '/RotatinalDash/TSHANGUzone',
+            // '/RotatinalDash/LUKUNGAzone',
+            // '/RotatinalDash/FUNAzone',
+            // '/RotatinalDash/MONTAMBAzone'
+        ];
+
+        let currentIndex = 0;
+
+        function loadNextPartial() {
+            const container = $('#zonePartialContainer');
+
+            // Fade out current
+            container.fadeOut(300, function () {
+                // Load next partial
+                container.load(partialUrls[currentIndex], function () {
+                    // Add animation class after loading
+                    container.find('div').first().addClass('zone-content');
+                    container.fadeIn(300);
+                });
+
+                // Update index
+                currentIndex = (currentIndex + 1) % partialUrls.length;
+            });
+        }
+
+        // Initial load
+        loadNextPartial();
+
+        // Repeat every 5 seconds
+        setInterval(loadNextPartial, 50000);
+    </script>
+}

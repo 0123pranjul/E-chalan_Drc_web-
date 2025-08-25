@@ -1,0 +1,82 @@
+﻿@model E_chalan.Models.DTO.ZoneDashboardDto
+@{
+    ViewData["Title"] = "Zone Dashboard";
+}
+<div class="row gy-6">
+    <!-- Congratulations Card -->
+    <div class="col-md-12 col-lg-4">
+        <div class="card">
+            <div class="card-body text-nowrap">
+                <h5 class="card-title mb-0 flex-wrap text-nowrap">Congratulations @Model.TopOfficerName! 🎉</h5>
+                <p class="mb-2">Best Police Man of the month</p>
+                <h4 class="text-primary mb-0">$@Model.TopOfficerAmount.ToString("N0")</h4>
+                <a href="javascript:;" class="btn btn-sm btn-primary">View Challan</a>
+            </div>
+            <img src="~/img/illustrations/trophy.png" class="position-absolute bottom-0 end-0 me-5 mb-5" width="83" alt="view sales">
+        </div>
+    </div>
+    <!--/ Congratulations Card -->
+    <!-- Stat Cards Row -->
+    <div class="row g-6">
+        <div class="col-sm-6 col-md-3">
+            <div class="card stat-card bg-gradient-blue h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="stat-title mb-0">Total Challan</h5>
+                        <div class="icon-badge">
+                            <i class="fas fa-envelope fs-5"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value mt-2">@Model.TodayData.Sum(x => x.PaidCount + x.UnpaidCount + x.RejectedCount).ToString("N0")</div>
+                    <p class="stat-subtitle mb-0">Today</p> <!-- Updated to reflect today's data -->
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card stat-card bg-gradient-green h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="stat-title mb-0">Paid Challan</h5>
+                        <div class="icon-badge">
+                            <i class="fas fa-check-circle fs-5"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value mt-2">@Model.TodayData.Sum(x => x.PaidCount).ToString("N0")</div>
+                    <p class="stat-subtitle mb-0">Today</p> <!-- Updated to reflect today's data -->
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card stat-card bg-gradient-red h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="stat-title mb-0">Unpaid Challan</h5>
+                        <div class="icon-badge">
+                            <i class="fas fa-times-circle fs-5"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value mt-2">@Model.TodayData.Sum(x => x.UnpaidCount).ToString("N0")</div>
+                    <p class="stat-subtitle mb-0">Today</p> <!-- Updated to reflect today's data -->
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card stat-card bg-gradient-orange h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="stat-title mb-0">Reject Challan</h5>
+                        <div class="icon-badge">
+                            <i class="fas fa-ban fs-5"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value mt-2">@Model.TodayData.Sum(x => x.RejectedCount).ToString("N0")</div>
+                    <p class="stat-subtitle mb-0">Today</p> <!-- Updated to reflect today's data -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

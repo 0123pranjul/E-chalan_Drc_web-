@@ -1,0 +1,120 @@
+﻿@model E_chalan.Models.TblPoliceStationRegistration
+
+@{
+    ViewData["Title"] = "Edit Police Station";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Edit Police Station</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="PoliceStationId" />
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="StationName" class="form-label fw-semibold">Station Name</label>
+                        <input asp-for="StationName" class="form-control" />
+                        <span asp-validation-for="StationName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="Latitude" class="form-label fw-semibold">Latitude</label>
+                        <input asp-for="Latitude" class="form-control" />
+                        <span asp-validation-for="Latitude" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="Longitude" class="form-label fw-semibold">Longitude</label>
+                        <input asp-for="Longitude" class="form-control" />
+                        <span asp-validation-for="Longitude" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Address" class="form-label fw-semibold">Address</label>
+                        <input asp-for="Address" class="form-control" />
+                        <span asp-validation-for="Address" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="MobileNo" class="form-label fw-semibold">Mobile No</label>
+                        <input asp-for="MobileNo" class="form-control" />
+                        <span asp-validation-for="MobileNo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="EmailId" class="form-label fw-semibold">Email ID</label>
+                        <input asp-for="EmailId" class="form-control" />
+                        <span asp-validation-for="EmailId" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="ZoneId" class="form-label fw-semibold">Zone</label>
+                        <select asp-for="ZoneId" class="form-select" id="ZoneId">
+                            <option value="">-- Loading Zones... --</option>
+                        </select>
+                        <span asp-validation-for="ZoneId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="IsActive" class="form-label fw-semibold">Is Active</label>
+                        <select asp-for="IsActive" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                        <span asp-validation-for="IsActive" class="text-danger small"></span>
+                    </div>
+                </div>
+
+          
+
+                <div class="d-flex">
+                    <a asp-action="Index" class="btn btn-secondary m-1">
+                        <i class="bi bi-arrow-left-circle"></i> Back
+                    </a>
+                    <button type="submit" class="btn btn-primary m-1">
+                        <i class="bi bi-check-circle"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        var baseApiUrl = "@ViewBag.ApiBaseUrl";
+        var selectedZoneId = "@Model.ZoneId";
+
+        $(document).ready(function () {
+            $.ajax({
+                url: baseApiUrl + '/TblZoneMasters/GetTblZoneMastersll',
+                method: 'GET',
+                success: function (data) {
+                    var $dropdown = $('#ZoneId');
+                    $dropdown.empty();
+                    $dropdown.append('<option value="">-- Select Zone --</option>');
+                    $.each(data, function (i, item) {
+                        var selected = item.zoneId == selectedZoneId ? 'selected' : '';
+                        $dropdown.append('<option value="' + item.zoneId + '" ' + selected + '>' + item.zoneName + '</option>');
+                    });
+                },
+                error: function () {
+                    alert('Failed to load zone list from API.');
+                }
+            });
+        });
+    </script>
+}

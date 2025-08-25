@@ -1,0 +1,51 @@
+﻿@model E_chalan.Models.DTO.UsaerInformation
+
+<div class="container mt-4">
+    @if(Model!= null){
+        <div class="card shadow rounded">
+            <div class="card-header bg-primary text-white">
+                <h5>User Details</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Username</dt>
+                    <dd class="col-sm-9">@Model.Username</dd>
+
+                    <dt class="col-sm-3">Full Name</dt>
+                    <dd class="col-sm-9">@Model.Name</dd>
+
+                    <dt class="col-sm-3">Email</dt>
+                    <dd class="col-sm-9">@Model.EmailId</dd>
+
+                    <dt class="col-sm-3">Mobile</dt>
+                    <dd class="col-sm-9">@Model.MobileNo</dd>
+
+                    <dt class="col-sm-3">Address</dt>
+                    <dd class="col-sm-9">@Model.Address</dd>
+
+                    <dt class="col-sm-3">Zone</dt>
+                    <dd class="col-sm-9">@Model.Zone</dd>
+
+                    <dt class="col-sm-3">Headquarter</dt>
+                    <dd class="col-sm-9">@Model.Headquarter</dd>
+
+                    <dt class="col-sm-3">Police Station</dt>
+                    <dd class="col-sm-9">@Model.PoliceStation</dd>
+
+                    <dt class="col-sm-3">Status</dt>
+                    @* <dd class="col-sm-9">
+                    @if (@Model.IsActive)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactive</span>
+                    }
+                </dd> *@
+                </dl>
+            </div>
+        </div>
+    }
+   
+</div>

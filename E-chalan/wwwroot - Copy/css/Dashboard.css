@@ -1,0 +1,207 @@
+﻿
+
+
+/*row first */
+/* Card Container */
+.stats-filter-card {
+    border: none;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .stats-filter-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    }
+
+/* Form Controls */
+.form-label {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 0.9rem;
+}
+
+    .form-control:focus {
+        border-color: #a5d8ff;
+        box-shadow: 0 0 0 0.2rem rgba(165, 216, 255, 0.4);
+    }
+
+/* Filter Button */
+.btn-gradient {
+    background: linear-gradient(135deg, #a5d8ff, #c3f0ca);
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    transition: 0.3s ease;
+}
+
+    .btn-gradient:hover {
+        background: linear-gradient(135deg, #91caff, #aef0b8);
+        transform: scale(1.03);
+    }
+
+/* Stats Card Section */
+.stats-card {
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+/* Individual Stat Box */
+.stat-box {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 0.8rem 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: 0.3s ease;
+}
+
+    .stat-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+/* Stat Title & Value */
+.stat-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #333;
+}
+
+
+
+/* Card Styling */
+.stat-card {
+    border: none;
+    border-radius: 15px;
+    color: #333; /* Dark text for light backgrounds */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Icon background */
+.icon-badge {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* Soft pastel gradients for each card */
+.bg-gradient-blue {
+    background: linear-gradient(135deg, #dbeafe, #e0e7ff); /* light blue-lavender */
+}
+
+.bg-gradient-green {
+    background: linear-gradient(135deg, #d1fae5, #dcfce7); /* mint green */
+}
+
+.bg-gradient-red {
+    background: linear-gradient(135deg, #fee2e2, #fecaca); /* soft red-pink */
+}
+
+.bg-gradient-orange {
+    background: linear-gradient(135deg, #ffedd5, #fde68a); /* warm light orange-yellow */
+}
+
+/* Title & count styling */
+.stat-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #444;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #222;
+}
+
+.stat-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    color: #555;
+}
+
+
+
+/* Same card styling as stats cards */
+.chart-card {
+    border: none;
+    border-radius: 15px;
+    color: #333;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chart-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Soft pastel gradient backgrounds */
+.bg-gradient-purple {
+    background: linear-gradient(135deg, #e3dff5, #d6e0f5);
+}
+
+.bg-gradient-teal {
+    background: linear-gradient(135deg, #d4f1ec, #e2f7f3);
+}
+
+/* Chart headings */
+.chart-title {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+    color: #444;
+}
+
+
+
+
+/* Each stat box */
+.stat-box {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 12px;
+    transition: background 0.3s ease;
+}
+
+    .stat-box:hover {
+        background: rgba(255,255,255,0.2);
+    }
+
+.stat-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+}

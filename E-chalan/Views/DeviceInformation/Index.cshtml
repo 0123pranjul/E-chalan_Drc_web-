@@ -1,0 +1,502 @@
+﻿@model IEnumerable<E_chalan.Models.tbl_device_information>
+@{
+    ViewData["Title"] = "Device Management";
+   
+}
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h3>Device Management</h3>
+        <button class="btn btn-secondary btn-sm" onclick="showInactiveModal()">View Inactive Devices</button>
+    </div>
+
+    <div class="card-body">
+        <input id="searchInput" type="text" class="form-control w-25" placeholder="Search devices...">
+        <table class="table table-bordered table-striped" id="deviceTable">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Device Name</th>
+                    <th>Device ID</th>
+                    <th>Device No.</th>
+                    <th>Model No.</th>
+                    <th>Company Name</th>
+                    <th>Version No.</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any(x => x.is_active == true))
+                {
+                    int i = 1;
+                    foreach (var item in Model.Where(x => x.is_active == true))
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.device_name</td>
+                            <td>@item.device_id</td>
+                            <td>@item.device_imei_1</td>
+                            <td>@item.model_no</td>
+                            <td>@item.company_name</td>
+                            <td>@item.version_no</td>
+                            <td>@item.created_date?.ToString("dd-MM-yyyy")</td>
+                            <td>
+                                <div class="btn-group">
+                                    <a href="javascript:void(0)" onclick="editDevice('@item.srno', '@item.device_id', '@item.device_imei_1')" class="btn btn-sm btn-warning">Edit</a>
+                                    <a href="javascript:void(0)" onclick="toggleStatus('@item.srno', false)" class="btn btn-sm btn-danger">Disable</a>
+                                    <a class="btn btn-sm btn-info" asp-action="Mappingdata" asp-route-id="@item.srno">Mapping</a>
+                                </div>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="9" class="text-center">No Records Found</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="UpdateDevice" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabel">Edit Device</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="srno" id="editSrno" />
+                    <div class="mb-3">
+                        <label class="form-label">Device ID</label>
+                        <input type="text" class="form-control" id="editDeviceId" name="device_id" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Device No.</label>
+                        <input type="text" class="form-control" id="editDeviceNo" name="device_imei_1" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Inactive Modal -->
+<div class="modal fade" id="inactiveModal" tabindex="-1" aria-labelledby="inactiveModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="inactiveModalLabel">Inactive Devices</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Device Name</th>
+                            <th>Device ID</th>
+                            <th>Device No.</th>
+                            <th>Model No.</th>
+                            <th>Company Name</th>
+                            <th>Version No.</th>
+                            <th>Updated Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any(x => x.is_active == false))
+                        {
+                            int j = 1;
+                            foreach (var item in Model.Where(x => x.is_active == false))
+                            {
+                                <tr>
+                                    <td>@j</td>
+                                    <td>@item.device_name</td>
+                                    <td>@item.device_id</td>
+                                    <td>@item.device_imei_1</td>
+                                    <td>@item.model_no</td>
+                                    <td>@item.company_name</td>
+                                    <td>@item.version_no</td>
+                                    <td>@item.updated_date?.ToString("dd-MM-yyyy")</td>
+                                    <td>
+                                        <a href="javascript:void(0)" onclick="toggleStatus('@item.srno', true)" class="btn btn-sm btn-success">Enable</a>
+                                    </td>
+                                </tr>
+                                j++;
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="9" class="text-center">No Inactive Devices Found</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function () {
+            // Search functionality
+            $("#searchInput").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("#deviceTable tbody tr").filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+
+            // Log modal initialization for debugging
+            console.log('Initializing modals');
+            $('.modal').each(function () {
+                if (!$(this).data('bs.modal')) {
+                    new bootstrap.Modal(this);
+                }
+            });
+        });
+
+        function editDevice(srno, deviceId, deviceNo) {
+            console.log('editDevice called', srno);
+            $('#editSrno').val(srno);
+            $('#editDeviceId').val(deviceId);
+            $('#editDeviceNo').val(deviceNo);
+            var myModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('editModal'));
+            myModal.show();
+        }
+
+        function showInactiveModal() {
+            console.log('showInactiveModal called');
+            var myModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('inactiveModal'));
+            myModal.show();
+        }
+
+        function toggleStatus(srno, status) {
+            console.log('toggleStatus called', srno, status);
+            let actionText = status ? "Enable" : "Disable";
+            let confirmText = status ? "Yes, enable it!" : "Yes, disable it!";
+            let successMsg = status ? "Device enabled successfully!" : "Device disabled successfully!";
+
+            Swal.fire({
+                title: `Are you sure?`,
+                text: `Do you want to ${actionText} this device?`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: confirmText
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.post('/DeviceInformation/ToggleStatus', { id: srno, isActive: status }, function (res) {
+                        if (res.success) {
+                            Swal.fire("Success!", successMsg, "success").then(() => location.reload());
+                        } else {
+                            Swal.fire("Error!", "Something went wrong!", "error");
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+}
+
+<style>
+    /* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Card Styling */
+    .card {
+        border: none;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        margin-bottom: 24px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+    .card-header {
+        background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+        color: #ffffff;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+    /* Search Input */
+    #searchInput {
+        border-radius: 12px;
+        border: 1px solid #d1d5db;
+        padding: 10px 16px;
+        font-size: 0.9rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 16px;
+    }
+
+        #searchInput:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+
+    /* Table Styling */
+    .table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+        .table thead {
+            background: #1f2937;
+            color: #ffffff;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .table th,
+        .table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+            .table tbody tr:hover {
+                background-color: #f8fafc;
+            }
+
+    /* Buttons */
+    .btn {
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-warning {
+        background: #f59e0b;
+        border: none;
+        color: #1f2937;
+    }
+
+    .btn-danger {
+        background: #ef4444;
+        border: none;
+        color: #ffffff;
+    }
+
+    .btn-success {
+        background: #22c55e;
+        border: none;
+        color: #ffffff;
+    }
+
+    .btn-secondary {
+        background: #6b7280;
+        border: none;
+        color: #ffffff;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        opacity: 0.95;
+    }
+
+    .btn-group .btn {
+        margin-right: 8px;
+    }
+
+    /* Modal Styling */
+    .modal {
+        z-index: 1055; /* Higher than default to avoid layout conflicts */
+    }
+
+    .modal-backdrop {
+        z-index: 1050; /* Below modal */
+    }
+
+    .modal-content {
+        border-radius: 8px;
+        border: none;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        width: 120%; /* Removed 120% to prevent layout issues */
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+        color: #ffffff;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        padding: 16px 24px;
+    }
+
+    .modal-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    .btn-close {
+        background: none;
+        color: #ffffff;
+        opacity: 0.8;
+        transition: opacity 0.2s ease;
+    }
+
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+    .modal-body {
+        padding: 24px; /* Increased padding for better spacing */
+    }
+
+    .modal-footer {
+        padding: 16px 24px;
+        border-top: none;
+    }
+
+        .modal-footer .btn {
+            min-width: 120px;
+        }
+
+    /* Form Inputs */
+    .form-label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #1f2937;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        padding: 10px 16px;
+        font-size: 0.9rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+
+        .form-control[readonly] {
+            background: #f3f4f6;
+            cursor: not-allowed;
+        }
+
+    /* SweetAlert Styling */
+    .swal2-popup {
+        border-radius: 16px !important;
+        font-family: 'Poppins', sans-serif;
+        padding: 24px;
+    }
+
+    .swal2-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+    }
+
+    .swal2-content {
+        font-size: 0.9rem;
+        color: #4b5563;
+    }
+
+    .swal2-confirm,
+    .swal2-cancel {
+        border-radius: 8px !important;
+        padding: 10px 24px !important;
+        font-size: 0.85rem !important;
+        font-weight: 500 !important;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .card-header
+
+    {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .card-header h3 {
+        font-size: 1.25rem;
+    }
+
+    #searchInput {
+        max-width: 100%;
+    }
+
+    .table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .modal-dialog {
+        margin: 16px;
+    }
+
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    }
+</style>

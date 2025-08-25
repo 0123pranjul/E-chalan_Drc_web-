@@ -1,0 +1,134 @@
+﻿@model E_chalan.Models.TblChallanTypeMaster
+
+@{
+    ViewData["Title"] = "Edit Challan Type";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Edit Challan Type</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="ChallanTypeId" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ChallanTypeName" class="form-label"></label>
+                            <input asp-for="ChallanTypeName" class="form-control" />
+                            <span asp-validation-for="ChallanTypeName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="MinAmount" class="form-label"></label>
+                            <input asp-for="MinAmount" class="form-control" />
+                            <span asp-validation-for="MinAmount" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="MaxAmount" class="form-label"></label>
+                            <input asp-for="MaxAmount" class="form-control" />
+                            <span asp-validation-for="MaxAmount" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ChallanCategoryId" class="form-label">Challan Category</label>
+                            <select id="ChallanCategoryId" name="ChallanCategoryId" class="form-control">
+                                <option value="">-- Select Challan Category --</option>
+                            </select>
+                            <span asp-validation-for="ChallanCategoryId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ChallanSubCategoryId" class="form-label">Challan SubCategory</label>
+                            <select id="ChallanSubCategoryId" name="ChallanSubCategoryId" class="form-control">
+                                <option value="">-- Select Challan SubCategory --</option>
+                            </select>
+                            <span asp-validation-for="ChallanSubCategoryId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="IsActive" class="form-label"></label>
+                            <input asp-for="IsActive" class="form-control" />
+                            <span asp-validation-for="IsActive" class="text-danger"></span>
+                        </div>
+
+                       
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script>
+        var baseApiUrl = "@ViewBag.ApiBaseUrl";
+        var selectedCategoryId = '@Model.ChallanCategoryId';
+        var selectedSubCategoryId = '@Model.ChallanSubCategoryId';
+
+        $(document).ready(function () {
+            // Load Challan Categories
+            $.ajax({
+                url: baseApiUrl + '/TblChallanCategories/GetTblChallanCategories',
+                type: 'GET',
+                success: function (data) {
+                    var $category = $('#ChallanCategoryId');
+                    $category.empty().append('<option value="">-- Select Challan Category --</option>');
+                    $.each(data, function (i, item) {
+                        var selected = item.challanCategoryId == selectedCategoryId ? 'selected' : '';
+                        $category.append('<option value="' + item.challanCategoryId + '" ' + selected + '>' + item.challanCategoryName + '</option>');
+                    });
+
+                    // Load subcategories if preselected
+                    if (selectedCategoryId) {
+                        loadSubCategories(selectedCategoryId, selectedSubCategoryId);
+                    }
+                },
+                error: function () {
+                    alert('Failed to load Challan Categories.');
+                }
+            });
+
+            $('#ChallanCategoryId').on('change', function () {
+                var categoryId = $(this).val();
+                loadSubCategories(categoryId, null);
+            });
+
+            function loadSubCategories(categoryId, selectedSubCatId) {
+                var $subCat = $('#ChallanSubCategoryId');
+                $subCat.empty().append('<option value="">-- Loading SubCategory --</option>');
+
+                if (categoryId) {
+                    $.ajax({
+                        url: baseApiUrl + '/Basic/GetSubChallanByChallanId?id=' + categoryId,
+                        type: 'GET',
+                        success: function (data) {
+                            $subCat.empty().append('<option value="">-- Select Challan SubCategory --</option>');
+                            $.each(data, function (i, item) {
+                                var selected = item.challanSubCategoryId == selectedSubCatId ? 'selected' : '';
+                                $subCat.append('<option value="' + item.challanSubCategoryId + '" ' + selected + '>' + item.challanSubCategoryName + '</option>');
+                            });
+                        },
+                        error: function () {
+                            alert('Failed to load Challan SubCategories.');
+                        }
+                    });
+                } else {
+                    $subCat.empty().append('<option value="">-- Select Challan SubCategory --</option>');
+                }
+            }
+        });
+    </script>
+}

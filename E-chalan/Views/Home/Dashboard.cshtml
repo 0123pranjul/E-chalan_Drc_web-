@@ -1,0 +1,813 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="apple-touch-icon" sizes="76x76" href="./assets/img/apple-icon.png" />
+    <link rel="icon" type="image/png" href="./assets/img/favicon.png" />
+    <title>E-Challan</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+    <link href="~/css/dashboard.css" rel="stylesheet" />
+</head>
+
+<body>
+    
+        <main class="container-fluid py-4 bg-light">
+     @if(User.IsInRole("Admin")){
+            <div class="card shadow-lg rounded-4 border-0 mb-4" style="max-width: 1283px; margin: auto;">
+                <!-- Card Header -->
+                <div class="card-header text-white" style="background: linear-gradient(45deg, #007bff, #0056b3);">
+                    <h5 class="mb-0"><i class="bi bi-person-lines-fill me-2"></i>Police Details Lookup</h5>
+                </div>
+
+                <div class="card-body">
+                    <!-- Search -->
+                    <div class="mb-4 position-relative">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                            <input type="text" id="userSearch" class="form-control"
+                                   placeholder="Find your user details quickly..." autocomplete="off" />
+                        </div>
+                        <ul id="suggestions" class="list-group position-absolute w-100 mt-1 shadow-sm" style="z-index: 999;"></ul>
+                    </div>
+
+                    <!-- User Details -->
+                    <div id="userDetails" style="display:none;">
+                        <!-- Loading -->
+                        <div id="loading" class="text-muted">Loading...</div>
+
+                        <div id="detailsContent" style="display:none;">
+                            <!-- User Info -->
+                            <div class="mb-4">
+                                <h5 class="text-primary mb-3"><i class="bi bi-person-badge me-2"></i>User Information</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Name:</strong> <span id="u_name"></span></p>
+                                        <p><strong>Username:</strong> <span id="u_username"></span></p>
+                                        <p><strong>Mobile:</strong> <span id="u_mobile"></span></p>
+                                        <p><strong>Email:</strong> <span id="u_email"></span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Address:</strong> <span id="u_address"></span></p>
+                                        <p><strong>Headquarter:</strong> <span id="u_headquarter"></span></p>
+                                        <p><strong>Zone:</strong> <span id="u_zone"></span></p>
+                                        <p><strong>Police Station:</strong> <span id="u_police"></span></p>
+                                        <p><strong>Status:</strong> <span id="u_status" class="badge"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Challan Summary -->
+                            <div>
+                                <h5 class="text-primary mb-3"><i class="bi bi-clipboard-data me-2"></i> Challan Summary</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="card text-white bg-primary h-100 shadow-sm">
+                                            <div class="card-body text-center">
+                                                <h6>Total Challans</h6>
+                                                <h4 id="s_totalChallans">0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card text-white bg-success h-100 shadow-sm">
+                                            <div class="card-body text-center">
+                                                <h6>Total Amount</h6>
+                                                <h4 id="s_totalAmount">₹0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card text-white bg-info h-100 shadow-sm">
+                                            <div class="card-body text-center">
+                                                <h6>Today Total Challan Count</h6>
+                                                <h4 id="s_challanCount">0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card text-white bg-secondary h-100 shadow-sm">
+                                            <div class="card-body text-center">
+                                                <h6>Today Total Challan Amount</h6>
+                                                <h4 id="s_challanAmount">₹0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card text-white bg-warning h-100 shadow-sm">
+                                            <div class="card-body text-center">
+                                                <h6>Today Your Challans</h6>
+                                                <h4 id="s_todayChallans">0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card text-white bg-danger h-100 shadow-sm">
+                                            <div class="card-body text-center">
+                                                <h6>Today Your Amount</h6>
+                                                <h4 id="s_todayAmount">₹0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Second row -->
+
+                                    <div class="col-md-3">
+                                        <div class="card text-white bg-dark h-100 shadow-sm">
+                                            <div class="card-body text-center">
+                                                <h6>Today Receipt Count</h6>
+                                                <h4 id="s_receiptCount">0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card text-white bg-teal h-100 shadow-sm" style="background-color: teal !important;">
+                                            <div class="card-body text-center">
+                                                <h6>Today Receipt Amount</h6>
+                                                <h4 id="s_receiptAmount">₹0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+     }
+            <div class="card shadow-sm mb-4 stats-filter-card">
+                <div class="card-body">
+                    <div class="row g-4 align-items-center">
+
+                        <!-- Left Column: Filter -->
+                        <div class="col-md-6">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="fromDate" class="form-label fw-semibold">From Date</label>
+                                    <input type="date" id="fromDate" class="form-control shadow-sm" />
+
+
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="toDate" class="form-label fw-semibold">To Date</label>
+                                    <input type="date" id="toDate" class="form-control shadow-sm" />
+                                </div>
+                                <div class="col-md-4 d-flex align-items-end">
+                                    <button id="filterBtn" class="btn btn-gradient w-100 fw-bold shadow-sm">
+                                        Filter
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Stats -->
+                        <div class="col-md-6">
+                            <div class="stats-card">
+                                <div class="row text-center g-3">
+                                    <div class="col-3 stat-box">
+                                        <div class="stat-title">Today Challan</div>
+                                        <div id="totalCount" class="stat-value">0</div>
+                                    </div>
+                                    <div class="col-3 stat-box">
+                                        <div class="stat-title">Paid</div>
+                                        <div id="paidCount" class="stat-value">0</div>
+                                    </div>
+                                    <div class="col-3 stat-box">
+                                        <div class="stat-title">UnPaid</div>
+                                        <div id="unpaidCount" class="stat-value">0</div>
+                                    </div>
+                                    <div class="col-3 stat-box">
+                                        <div class="stat-title">Rejected</div>
+                                        <div id="rejectedCount" class="stat-value">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        
+        <!-- Row -1: Date Filter -->
+       
+
+        <!-- Row 0: Date Filter -->
+      
+        <!-- Row 1: Date Filter -->
+        <div class="row g-4 mb-4">
+            <!-- Card 1 -->
+            <div class="col-sm-6 col-md-3">
+                <div class="card stat-card bg-gradient-blue h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="stat-title mb-0">Total Challan</h5>
+                            <div class="icon-badge">
+                                <i class="fas fa-envelope fs-5"></i>
+                            </div>
+                        </div>
+                        <div id="emailCount" class="stat-value mt-2">0</div>
+                        <p class="stat-subtitle mb-0">Since inception</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-sm-6 col-md-3">
+                <div class="card stat-card bg-gradient-green h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="stat-title mb-0">Paid Challan</h5>
+                            <div class="icon-badge">
+                                <i class="fas fa-check-circle fs-5"></i>
+                            </div>
+                        </div>
+                        <div id="wifiCount" class="stat-value mt-2">0</div>
+                        <p class="stat-subtitle mb-0">Since inception</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-sm-6 col-md-3">
+                <div class="card stat-card bg-gradient-red h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="stat-title mb-0">Unpaid Challan</h5>
+                            <div class="icon-badge">
+                                <i class="fas fa-times-circle fs-5"></i>
+                            </div>
+                        </div>
+                        <div id="gatepassCount" class="stat-value mt-2">0</div>
+                        <p class="stat-subtitle mb-0">Since inception</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-sm-6 col-md-3">
+                <div class="card stat-card bg-gradient-orange h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="stat-title mb-0">Reject Challan</h5>
+                            <div class="icon-badge">
+                                <i class="fas fa-ban fs-5"></i>
+                            </div>
+                        </div>
+                        <div id="ismsCount" class="stat-value mt-2">0</div>
+                        <p class="stat-subtitle mb-0">Since inception</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Row 3: Chart Cards -->
+        <div class="row g-4 mb-4">
+            <!-- Line Chart -->
+            <div class="col-md-6">
+                <div class="card chart-card bg-gradient-purple h-100">
+                    <div class="card-body">
+                        <h6 class="chart-title">Line Chart</h6>
+                        <canvas id="chart-line" height="260" style="max-height: 260px;"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pie Chart -->
+            <div class="col-md-6">
+                <div class="card chart-card bg-gradient-teal h-100">
+                    <div class="card-body">
+                        <h6 class="chart-title">Zone-wise Total Challans (Pie Chart)</h6>
+                        <canvas id="zoneChallanPieChartCircular" height="260" style="max-height: 260px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Row 4: Zone Wise Chart -->
+        <div class="row mb-4">
+            <div class="col-6">
+                <div class="card chart-card">
+                    <div class="chart-body">
+                        <h5 class="chart-title">Date Wise Collection</h5>
+                        <canvas id="collectionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card chart-card">
+                    <div class="chart-body">
+                        <h5 class="chart-title">Zone Wise Challan Status</h5>
+                        <canvas id="zoneChallanPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+        <!-- Row 5: Zone Wise Chart -->
+        <div id="dashboardResult" class="mt-4"></div>
+        <!-- Chart Canvas -->
+
+        <style>
+            .chart-card {
+                height: 350px; /* same height for both cards */
+                display: flex;
+                flex-direction: column;
+            }
+
+        .card.chart-card{
+            width: 100%;
+            height: 400px;
+        }
+
+        .card.chart-card .chart-body {
+            flex: 1;
+            padding: 15px;
+            width: 100%;
+            height: 100%;
+            display: block;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .card.chart-card #collectionChart{
+            width:auto !important;
+            height:auto !important;
+            margin:0 auto !important;
+        }
+
+        </style>
+
+    </main>
+    
+</body>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</html>
+@section Scripts {
+    <script>
+               async function loadCollectionChart() {
+            let fromDate = $('#fromDate').val();
+            let toDate = $('#toDate').val();
+
+            if (!fromDate || !toDate) {
+                alert("Please select date range");
+                return;
+            }
+
+            try {
+              let response = await fetch('@Url.Action("GetCollectionSummary", "Basic")?fromDate=' + fromDate + '&toDate=' + toDate);
+                let text = await response.text();   // पहले raw text लो
+
+                console.log("API Raw Response:", text);
+
+                let data = JSON.parse(text); // फिर JSON parse करो
+
+                // Prepare Chart Data
+                let labels = data.map(x => new Date(x.date).toLocaleDateString('en-IN'));
+                let values = data.map(x => x.totalAmount);
+
+                let colors = [
+                    '#4caf50', '#ff9800', '#f44336', '#2196f3', '#9c27b0',
+                    '#00bcd4', '#8bc34a', '#ffc107', '#795548', '#607d8b'
+                ];
+
+                if (window.collectionChartInstance) {
+                    window.collectionChartInstance.destroy();
+                }
+
+                const ctx = document.getElementById('collectionChart').getContext('2d');
+                window.collectionChartInstance = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: values,
+                            backgroundColor: colors.slice(0, labels.length),
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { position: 'top' },
+                            title: { display: true, text: 'Collection Summary by Date (₹)' }
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error("Error parsing response:", err);
+                alert("Failed to load collection data. Check console for details.");
+            }
+        }
+
+    </script>
+    <script>
+        $(document).ready(function () {
+
+            // 1️⃣ Default date set karo (current month ka first date & today)
+            const today = new Date();
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 2);
+            $('#fromDate').val(firstDay.toISOString().split('T')[0]);
+            $('#toDate').val(today.toISOString().split('T')[0]);
+
+            // 2️⃣ Master function - sab load karega
+            function loadAllData() {
+                loadZoneChart();
+                loadPieChart();
+                loadDashboard();
+                fetchChallanStats();
+                loadChartData();
+                loadTodayStats();
+                loadCollectionChart();
+            }
+
+            // 3️⃣ Zone-wise Challan Status Chart
+            function loadZoneChart() {
+                const fromDate = $('#fromDate').val();
+                const toDate = $('#toDate').val();
+
+                $.get('@Url.Action("GetZoneWiseChallanStatusChart", "Home")', { fromDate, toDate }, function (data) {
+                    let labels = data.map(z => z.zoneName);
+                    let paid = data.map(z => z.paidCount);
+                    let unpaid = data.map(z => z.unpaidCount);
+                    let rejected = data.map(z => z.rejectedCount);
+
+                    const ctx = document.getElementById('zoneChallanPieChart').getContext('2d');
+                    if (window.zoneChartInstance) window.zoneChartInstance.destroy();
+
+                    window.zoneChartInstance = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [
+                                { label: 'Paid', data: paid, backgroundColor: 'green' },
+                                { label: 'Unpaid', data: unpaid, backgroundColor: 'orange' },
+                                { label: 'Rejected', data: rejected, backgroundColor: 'red' }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: { title: { display: true, text: 'Zone-wise Challan Status' } }
+                        }
+                    });
+                });
+            }
+
+            // 4️⃣ Zone-wise Pie Chart
+            function loadPieChart() {
+                const fromDate = $('#fromDate').val();
+                const toDate = $('#toDate').val();
+                const role = $('#roleSelect').val();
+
+                $.get('@Url.Action("GetZoneWiseChallanPieChart", "Home")', { fromDate, toDate, role }, function (data) {
+                    const labels = data.map(z => z.zoneName);
+                    const totalCounts = data.map(z => z.paidCount + z.unpaidCount + z.rejectedCount);
+
+                    const backgroundColors = [
+                        '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e',
+                        '#e74a3b', '#858796', '#fd7e14', '#20c997',
+                        '#6f42c1', '#d63384'
+                    ];
+
+                    const ctx = document.getElementById('zoneChallanPieChartCircular').getContext('2d');
+                    if (window.zonePieChart) window.zonePieChart.destroy();
+
+                    window.zonePieChart = new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Total Challans',
+                                data: totalCounts,
+                                backgroundColor: backgroundColors
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'right',
+                                    labels: { usePointStyle: true, pointStyle: 'circle', padding: 20 }
+                                }
+                            }
+                        }
+                    });
+                });
+            }
+
+            // 5️⃣ Challan Dashboard
+            function loadDashboard() {
+                const fromDate = $('#fromDate').val();
+                const toDate = $('#toDate').val();
+
+                $.post('@Url.Action("LoadChallanDashboard", "Home")', { fromDate, toDate }, function (data) {
+                    renderDashboard(data);
+                });
+            }
+
+            function renderDashboard(data) {
+                let html = `<table class="table table-bordered table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Level</th>
+                                        <th>Name</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+
+                data.forEach((hq, hqIndex) => {
+                    const hqId = `hq-${hqIndex}`;
+                    html += `
+                        <tr class="toggle-row" data-target="#${hqId}">
+                            <td><i class="bi bi-plus-circle text-primary me-1"></i> Headquarter</td>
+                            <td>${hq.headquarterName}</td>
+                            <td><span class="badge bg-primary">${hq.zones.length} Zones</span></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" class="p-0 border-0">
+                                <div class="collapse" id="${hqId}">
+                                    <table class="table table-sm mb-0">
+                                        <tbody>`;
+
+                    hq.zones.forEach((zone, zIndex) => {
+                        const zoneId = `zone-${hqIndex}-${zIndex}`;
+                        html += `
+                            <tr class="toggle-row" data-target="#${zoneId}">
+                                <td class="ps-4"><i class="bi bi-plus-circle text-success me-1"></i> Zone</td>
+                                <td>${zone.zoneName}</td>
+                                <td><span class="badge bg-success">${zone.policeStations.length} Police Stations</span></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="p-0 border-0">
+                                    <div class="collapse ps-5" id="${zoneId}">
+                                        <table class="table table-sm mb-0">
+                                            <tbody>`;
+
+                        zone.policeStations.forEach((ps, pIndex) => {
+                            const psId = `ps-${hqIndex}-${zIndex}-${pIndex}`;
+                            html += `
+                                <tr class="toggle-row" data-target="#${psId}">
+                                    <td class="ps-5"><i class="bi bi-plus-circle text-warning me-1"></i> Police Station</td>
+                                    <td>${ps.stationName}</td>
+                                    <td><span class="badge bg-warning text-dark">${ps.challans.length} Challans</span></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="p-0 border-0">
+                                        <div class="collapse ps-5" id="${psId}">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-sm mb-2 mt-2">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>SNo</th>
+                                                            <th>Challan No</th>
+                                                            <th>Violator</th>
+                                                            <th>Vehicle</th>
+                                                            <th>Amount</th>
+                                                            <th>Date</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>`;
+
+                            ps.challans.forEach(c => {
+                                html += `
+                                    <tr>
+                                        <td>${c.sno}</td>
+                                        <td>${c.challanNo}</td>
+                                        <td>${c.violatorName}</td>
+                                        <td>${c.vehicleNo}</td>
+                                        <td>₹${c.amount ?? 0}</td>
+                                        <td>${new Date(c.createdDate).toLocaleDateString()}</td>
+                                    </tr>`;
+                            });
+
+                            html += `</tbody></table></div></div></td></tr>`;
+                        });
+
+                        html += `</tbody></table></div></td></tr>`;
+                    });
+
+                    html += `</tbody></table></div></td></tr>`;
+                });
+
+                html += `</tbody></table>`;
+                $('#dashboardResult').html(html);
+            }
+
+            // Toggle collapse
+            $(document).on('click', '.toggle-row', function () {
+                const target = $(this).data('target');
+                $(target).collapse('toggle');
+                const icon = $(this).find('i.bi');
+                icon.toggleClass('bi-plus-circle bi-dash-circle');
+            });
+
+            // 6️⃣ Challan Stats
+            // function fetchChallanStats() {
+            //     const fromDate = $('#fromDate').val();
+            //     const toDate = $('#toDate').val();
+
+            //     $.get('/Home/GetChallanStatsall', { fromDate, toDate }, function (data) {
+            //         $('#emailCount').text(data.total);
+            //         $('#wifiCount').text(data.paid);
+            //         $('#gatepassCount').text(data.unPaid);
+            //         $('#ismsCount').text(data.rejected);
+            //     });
+            // }
+        function fetchChallanStats() {
+            const fromDate = $('#fromDate').val();
+            const toDate = $('#toDate').val();
+
+            $.get('@Url.Action("GetChallanStatsall", "Home")', { fromDate, toDate }, function (data) {
+                $('#emailCount').text(data.total);
+                $('#wifiCount').text(data.paid);
+                $('#gatepassCount').text(data.unPaid);
+                $('#ismsCount').text(data.rejected);
+            });
+        }
+
+            // 7️⃣ Line Chart
+            function loadChartData() {
+                const fromDate = $('#fromDate').val();
+                const toDate = $('#toDate').val();
+
+                const url = new URL('@Url.Action("getchartdatalogin", "Home")', window.location.origin);
+                url.searchParams.append('fromDate', fromDate);
+                url.searchParams.append('toDate', toDate);
+
+                fetch(url)
+                    .then(res => res.json())
+                    .then(data => {
+                        const grouped = {};
+                        const zonesSet = new Set();
+
+                        data.forEach(item => {
+                            if (!grouped[item.date]) grouped[item.date] = {};
+                            grouped[item.date][item.zoneId] = item.count;
+                            zonesSet.add(item.zoneId);
+                        });
+
+                        const allDates = Object.keys(grouped).sort((a, b) => new Date(a) - new Date(b));
+                        const last10Dates = allDates.slice(-10);
+                        const zones = Array.from(zonesSet).sort();
+
+                        const colors = [
+                            'rgba(255,99,132,0.8)',
+                            'rgba(54,162,235,0.8)',
+                            'rgba(255,206,86,0.8)',
+                            'rgba(75,192,192,0.8)',
+                            'rgba(153,102,255,0.8)',
+                            'rgba(255,159,64,0.8)'
+                        ];
+
+                        const datasets = zones.map((zoneId, i) => ({
+                            label: `Zone ${zoneId}`,
+                            data: last10Dates.map(date => grouped[date][zoneId] || 0),
+                            fill: true,
+                            tension: 0.4,
+                            borderColor: colors[i % colors.length],
+                            backgroundColor: colors[i % colors.length].replace('0.8', '0.2'),
+                            pointBackgroundColor: colors[i % colors.length],
+                            pointRadius: 5
+                        }));
+
+                        const ctx = document.getElementById('chart-line').getContext('2d');
+                        if (window.myLineChart) window.myLineChart.destroy();
+
+                        window.myLineChart = new Chart(ctx, {
+                            type: 'line',
+                            data: { labels: last10Dates, datasets: datasets },
+                            options: { responsive: true }
+                        });
+                    });
+            }
+
+            // 8️⃣ Today Stats (sirf current date)
+            function loadTodayStats() {
+                $.get('/Home/GetChallanStatsallCurrentDate', function (data) {
+                    $('#totalCount').text(data.total || 0);
+                    $('#paidCount').text(data.paid || 0);
+                    $('#unpaidCount').text(data.unPaid || 0);
+                    $('#rejectedCount').text(data.rejected || 0);
+                });
+            }
+
+            // 9️⃣ Page load par sab data le aao
+            loadAllData();
+
+            // 🔟 Filter click par reload
+            $('#filterBtn').on('click', function () {
+                loadAllData();
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            let timer;
+
+
+            $('#userDetails').hide();
+
+
+            $('#userSearch').on('input', function () {
+                const query = $(this).val().trim();
+                clearTimeout(timer);
+                $('#suggestions').empty().hide();
+
+                if (query.length >= 1) {
+                    timer = setTimeout(() => {
+                        $.get('/Home/SuggestUsers', { term: query }, function (data) {
+                            if (data && data.length > 0) {
+                                data.forEach(user => {
+                                    $('#suggestions').append(`
+                                        <li class="list-group-item suggestion-item d-flex flex-column"
+                                            data-userid="${user.value}"
+                                            data-username="${user.username}"
+                                            style="cursor:pointer;">
+                                            <strong>${user.label}</strong>
+                                            <small class="text-muted">${user.email} | ${user.mobile}</small>
+                                        </li>
+                                    `);
+                                });
+                                $('#suggestions').show();
+                            }
+                        });
+                    }, 300); // debounce delay
+                }
+            });
+
+                          $(document).on('click', '.suggestion-item', function () {
+            const selectedUsername = $(this).data('username');
+            if (!selectedUsername) {
+                alert('Username is missing.');
+                return;
+            }
+
+            // Hide suggestions
+            $('#suggestions').empty().hide();
+
+            // Show details section with loading
+            $('#userDetails').show();
+            $('#loading').show();
+            $('#detailsContent').hide();
+
+            // AJAX call
+            $.ajax({
+                url: `/Home/Details?selectedUsername=${selectedUsername}`,
+                type: 'GET',
+                dataType: 'json',
+                success: function (res) {
+                    const u = res.userInfo;
+                    const s = res.challanSummary;
+
+                    // Fill User info
+                    $("#u_name").text(u.name);
+                    $("#u_username").text(u.username);
+                    $("#u_mobile").text(u.mobileNo);
+                    $("#u_email").text(u.emailId);
+                    $("#u_address").text(u.address);
+                    $("#u_headquarter").text(u.headquarter);
+                    $("#u_zone").text(u.zone);
+                    $("#u_police").text(u.policeStation);
+                    $("#u_status")
+                        .text(u.isActive ? "Active" : "Inactive")
+                        .removeClass()
+                        .addClass(`badge ${u.isActive ? 'bg-success' : 'bg-danger'}`);
+
+                    // Fill Challan summary
+                    $("#s_totalChallans").text(s.userAllTimeCount);
+                    $("#s_totalAmount").text(`₹${s.userAllTimeAmount}`);
+                    $("#s_todayChallans").text(s.userTodayCount);
+                    $("#s_todayAmount").text(`₹${s.userTodayAmount}`);
+                    $("#s_challanCount").text(s.challanCount);
+                    $("#s_challanAmount").text(s.challanAmount);
+                    $("#s_receiptCount").text(s.receiptCount);
+                    $("#s_receiptAmount").text(s.receiptAmount);
+
+                    // Hide loading and show data
+                    $('#loading').hide();
+                    $('#detailsContent').fadeIn();
+                },
+                error: function () {
+                    $('#loading').text('Failed to load user details.');
+                }
+            });
+        });
+
+
+
+
+            // Optional: Hide suggestions if clicked outside
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('#userSearch, #suggestions').length) {
+                    $('#suggestions').empty().hide();
+                }
+            });
+        });
+    </script>
+
+
+}

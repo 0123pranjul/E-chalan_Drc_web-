@@ -1,0 +1,130 @@
+﻿@model E_chalan.Services.ViewModel.UserRoleMappingViewModel
+
+<style>
+    body {
+        background: linear-gradient(to right, #e0f7fa, #e3f2fd);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .mapping-container {
+        max-width: 800px;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        padding: 20px;
+        color: white;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    .card-body {
+        padding: 30px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 6px;
+    }
+
+    .user-checkboxes {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 12px;
+        max-height: 300px;
+        overflow-y: auto;
+        padding: 15px;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+    .form-check {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 8px 12px;
+        transition: all 0.3s ease;
+    }
+
+        .form-check:hover {
+            box-shadow: 0 0 8px rgba(13, 110, 253, 0.3);
+            background: #f0f8ff;
+        }
+
+    .form-check-input:checked {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .btn-submit {
+        background: linear-gradient(to right, #0d6efd, #6610f2);
+        color: white;
+        font-weight: 600;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        width: 100%;
+        font-size: 16px;
+        transition: background 0.3s ease;
+    }
+
+        .btn-submit:hover {
+            background: linear-gradient(to right, #6610f2, #0d6efd);
+        }
+
+    .alert {
+        max-width: 800px;
+        margin: 20px auto;
+    }
+</style>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="mapping-container">
+    <div class="card-header">
+        🔐 User-Role Mapping
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Rolemapping" method="post">
+
+            <div class="mb-4">
+                <label class="form-label">Select Role</label>
+                <select asp-for="RoleId" class="form-select" asp-items="ViewBag.Roles" required>
+                    <option value="">-- Select Role --</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Select Users</label>
+                <div class="user-checkboxes">
+                    @foreach (var user in ViewBag.Users as List<SelectListItem>)
+                    {
+                        <div class="form-check">
+                            <input type="checkbox" name="SelectedUserIds" value="@user.Value"
+                                   class="form-check-input" id="user_@user.Value" />
+                            <label class="form-check-label" for="user_@user.Value">@user.Text</label>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-submit mt-3">🚀 Map Selected Users</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+﻿@model E_chalan.Models.tbl_post_registration
+
+@{
+    ViewData["Title"] = "Post Registration Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Post Registration Details</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 fw-semibold">Post Name</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.post_name)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Latitude</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.latitude)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Longitude</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.longitude)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Address</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.address)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Mobile No</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.mobile_no)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Email ID</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.email_id)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Police Station ID</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.police_station_id)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Is Active</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.is_active)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Created By</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.created_by)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Created Date</dt>
+                <dd class="col-sm-9">@Model.created_date?.ToString("dd-MM-yyyy")</dd>
+
+                <dt class="col-sm-3 fw-semibold">Updated By</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.updated_by)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Updated Date</dt>
+                <dd class="col-sm-9">@Model.updated_date?.ToString("dd-MM-yyyy")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-3 d-flex">
+        <a asp-action="Index" class="btn btn-secondary m-1">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+        <a asp-action="Edit" asp-route-id="@Model?.post_id" class="btn btn-primary m-1">
+            <i class="bi bi-pencil-square"></i> Edit
+        </a>
+    </div>
+</div>

@@ -1,0 +1,140 @@
+﻿@model E_chalan.Models.DTO.ChallanPaymentViewModel
+
+@{
+}
+
+<div class="container mt-5">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <!-- Box 1 -->
+    <div class="card shadow-sm border-start border-4 border-primary mb-4">
+        <div class="card-header bg-primary text-white fw-bold">
+            Violator & Vehicle Details
+        </div>
+        <div class="card-body bg-light">
+            <div class="row mb-3">
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Violator Name:</label>
+                    <span>@Model.ChallanDetails.ViolatorName</span>
+                </div>
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Challan Type:</label>
+                    <span>@ViewBag.ChallanTypeId</span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Zone:</label>
+                    <span>@ViewBag.ZoneId</span>
+                </div>
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">DL No.:</label>
+                    <span>@Model.ChallanDetails.DlNo</span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">RC No.:</label>
+                    <span>@Model.ChallanDetails.RcNo</span>
+                </div>
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Vehicle No.:</label>
+                    <span>@Model.ChallanDetails.VehicleNo</span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Mobile No.:</label>
+                    <span>@Model.ChallanDetails.MobileNo</span>
+                </div>
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Invoice Type:</label>
+                    <span>@Model.ChallanDetails.InvoiceType</span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Payment Status:</label>
+                    <span>@Model.ChallanDetails.PaymentStatus</span>
+                </div>
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Created By:</label>
+                    <span>@Model.ChallanDetails.CreatedBy</span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Created Date:</label>
+                    <span>@Model.ChallanDetails.CreatedDate.ToString("dd-MM-yyyy HH:mm")</span>
+                </div>
+                <div class="col-md-6 mb-2 d-flex">
+                    <label class="fw-bold text-dark me-2">Amount:</label>
+                    <span>@Model.ChallanDetails.Amount</span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="fw-bold text-dark me-2">Final Amount:</label>
+                    <span>@Model.ChallanDetails.finalamount</span>
+                </div>
+                <div class="col-md-6">
+                    <label class="fw-bold text-dark me-2">Updated By:</label>
+                    <span>@Model.ChallanDetails.UpdatedBy</span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <label class="fw-bold text-dark me-2">Remark:</label>
+                    <span>@Model.ChallanDetails.remark</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Box 2 -->
+    <form asp-controller="ExpendBankPayment" asp-action="SubmitPayment" method="post">
+        <input type="hidden" asp-for="PaymentDetails.ChallanNo" />
+
+        <div class="card shadow-sm border-start border-4 border-success mb-4">
+            <div class="card-header bg-success text-white fw-bold">
+                Challan & Payment Info
+            </div>
+            <div class="card-body bg-light">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="PaymentDetails.ChallanNo" class="form-label fw-bold text-dark"></label>
+                        <input asp-for="PaymentDetails.ChallanNo" readonly class="form-control" />
+                        <span asp-validation-for="PaymentDetails.ChallanNo" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PaymentDetails.PaymentModeId" class="form-label fw-bold text-dark"></label>
+                        <select asp-for="PaymentDetails.PaymentModeId" asp-items="Model.PaymentModes" class="form-select">
+                            <option value="">-- Select Payment Mode --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="PaymentDetails.PaymentAmount" class="form-label fw-bold text-dark"></label>
+                        <input asp-for="PaymentDetails.PaymentAmount" class="form-control" />
+                        <span asp-validation-for="PaymentDetails.PaymentAmount" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-start mt-3">
+                    <button type="submit" class="btn btn-primary me-3">Approve</button>
+                    <a class="btn btn-warning" asp-action="BankDATA">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+

@@ -1,0 +1,64 @@
+﻿@model E_chalan.Models.TblPoliceRegistration
+
+@{
+    ViewData["Title"] = "Police User Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Police User Details</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 fw-semibold">Username</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Username)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Password</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Password)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Name</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Mobile No</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.MobileNo)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Email ID</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.EmailId)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Address</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Is Active</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.IsActive)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Created By</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedBy)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Created Date</dt>
+                <dd class="col-sm-9">@Model.CreatedDate?.ToString("dd-MM-yyyy")</dd>
+
+                <dt class="col-sm-3 fw-semibold">Updated By</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.UpdatedBy)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Updated Date</dt>
+                <dd class="col-sm-9">@Model.UpdatedDate?.ToString("dd-MM-yyyy")</dd>
+
+                <dt class="col-sm-3 fw-semibold">Device ID</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.DeviceId)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Police Station</dt>
+                <dd class="col-sm-9">@Model.PolicStation</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-3 d-flex">
+        <a asp-action="Index" class="btn btn-secondary m-1">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+        <a asp-action="Edit" asp-route-id="@Model?.PoliceId" class="btn btn-primary m-1">
+            <i class="bi bi-pencil-square"></i> Edit
+        </a>
+    </div>
+</div>

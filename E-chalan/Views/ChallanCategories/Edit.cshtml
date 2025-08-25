@@ -1,0 +1,49 @@
+﻿@model E_chalan.Models.TblChallanCategory
+
+@{
+    ViewData["Title"] = "Edit Challan Category";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Edit Challan Category</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="ChallanCategoryId" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ChallanCategoryName" class="form-label"></label>
+                            <input asp-for="ChallanCategoryName" class="form-control" />
+                            <span asp-validation-for="ChallanCategoryName" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="IsActive" class="form-label fw-semibold">Is Active</label>
+                            <select asp-for="IsActive" class="form-select">
+                                <option value="">-- Select --</option>
+                                <option value="true">Yes</option>
+                                <option value="false">No</option>
+                            </select>
+                            <span asp-validation-for="IsActive" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                   
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

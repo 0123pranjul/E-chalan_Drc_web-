@@ -1,0 +1,77 @@
+﻿@model E_chalan.Models.TblZoneMaster
+
+@{
+    ViewData["Title"] = "Add Zone";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">Add New Zone</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="HeadquarterId" class="form-label fw-semibold">Select Headquarter</label>
+                    <select asp-for="HeadquarterId" class="form-select" id="HeadquarterId">
+                        <option value="">-- Loading Headquarters... --</option>
+                    </select>
+                    <span asp-validation-for="HeadquarterId" class="text-danger small"></span>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="ZoneName" class="form-label fw-semibold">Zone Name</label>
+                        <input asp-for="ZoneName" class="form-control" placeholder="Enter zone name" />
+                        <span asp-validation-for="ZoneName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="IsActive" class="form-label fw-semibold">Is Active</label>
+                        <select asp-for="IsActive" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                        <span asp-validation-for="IsActive" class="text-danger small"></span>
+                    </div>
+                </div>
+
+               
+               
+
+                <div class="d-flex">
+                    <a asp-action="Index" class="btn btn-secondary m-1">
+                        <i class="bi bi-arrow-left-circle"></i> Back
+                    </a>
+                    <button type="submit" class="btn btn-primary m-1">
+                        <i class="bi bi-check-circle"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script>
+        var baseApiUrl = "@ViewBag.ApiBaseUrl";
+        $(document).ready(function () {
+            $.ajax({
+                url: baseApiUrl + '/TblHeadquarters/GetTblHeadquarters',
+                method: 'GET',
+                success: function (data) {
+                    var $dropdown = $('#HeadquarterId');
+                    $dropdown.empty().append('<option value="">-- Select Headquarter --</option>');
+                    $.each(data, function (i, item) {
+                        $dropdown.append(`<option value="${item.headquarterId}">${item.headquarterName}</option>`);
+                    });
+                },
+                error: function () {
+                    alert('Failed to load headquarters from API.');
+                }
+            });
+        });
+    </script>
+}

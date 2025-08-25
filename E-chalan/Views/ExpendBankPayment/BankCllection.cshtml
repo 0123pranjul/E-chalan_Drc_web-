@@ -1,0 +1,58 @@
+﻿@model List<E_chalan.Models.TblChallanPayment>
+
+@{
+    ViewData["Title"] = "DGRAD Collection";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Today's Challan Count</h5>
+                    <p class="card-text fs-3">@ViewBag.TotalChallanCount</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Collection (₹)</h5>
+                    <p class="card-text fs-3">@ViewBag.TotalCollection</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <h5>Today's Challan Payments</h5>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Challan No</th>
+                        <th>Amount (₹)</th>
+                        <th>Payment Status</th>
+                        <th>Created Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ChallanNo</td>
+                            <td>@(item.PaymentAmount ?? 0)</td>
+                            <td>@item.PaymentStatus</td>
+                            <td>@item.CreatedDate?.ToString("dd-MM-yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
